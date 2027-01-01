@@ -358,3 +358,6 @@
 - [i-overlay](https://blood-libs.github.io/i-overlay/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/i-overlay@v0.1.0 --name i_overlay`
 - [lexopt](https://blood-libs.github.io/lexopt/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/lexopt@v0.1.0`
 - [paseto](https://blood-libs.github.io/paseto/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/paseto@v0.1.0`
+
+## Funding & Maintenance
+Blood-Libs is maintained and sponsored by Nerd Ofertas (https://nerdofertas.com/sobre, https://nerdofertas.com/).
