@@ -1,0 +1,390 @@
+# Blood-Libs (Full Reference)
+
+> 347 independent, capability-free (`caps: []`), zero-unsafe pure Blood libraries for Blood v0.0.26 with reproducible native x86_64 and freestanding WASM32 benchmarks vs Rust 1.101.
+
+## Key Facts
+- Updated: 2027-01-01
+- Libraries published: 347 (340 benchmarked, 7 Wave 41 pending)
+- Source totals: 3,758 `.blood` files, 2,010,557 LOC, 10,808 pub fn, 19,708 pub types
+- Native LLVM tests: 12,050/12,050 passing
+- Native x86_64 speed: Blood wins 315/340 (2.52x geomean)
+- WASM32 freestanding (0 host imports): Blood 340/340, Rust 302/340
+- WASM32 speed (302 shared pairs): Blood wins 277/302 (2.41x geomean)
+- Size & memory geomean: WASM Oz gzip -60%, Native ELF -57%, Peak RSS -27%
+
+## Frequently Asked Questions
+### What is Blood-Libs?
+Blood-Libs is an independent collection of 347 pure Blood libraries for Blood v0.0.26, totaling 3,758 .blood files, 2,010,557 LOC, 10,808 public functions, and 19,708 public types/constants. Every package declares caps: [], uses zero unsafe blocks, and compiles to native x86_64 and freestanding wasm32-unknown-unknown.
+
+### How do I install a Blood-Libs package?
+Install any package directly from GitHub using blood pkg add github:Blood-Libs/<repo>@<tag> (adding --name <pkg_name> when the module name uses underscores), then declare the dependency with caps: [] inside your package.blood file.
+
+### What do caps: [] and zero unsafe mean in practice?
+In Blood, caps: [] declares zero ambient capabilities (no filesystem, network, clock, or host I/O access), and zero unsafe keeps memory and arithmetic checks inside Blood's checked runtime. Benchmarks also keep Blood's default integer overflow traps enabled.
+
+### How do Blood-Libs libraries compare against Rust 1.101?
+Across 340 benchmarked libraries on AMD Ryzen 9 9950X3D, Blood leads 315/340 on native x86_64 (2.52x geometric mean) and 277/302 shared freestanding WASM32 pairs (2.41x geometric mean), with -60% WASM Oz gzip size, -57% native ELF size, and -27% peak RSS geometric means. Rust leads natively on 25/340 libraries, all listed in benchmarks.
+
+### Why are 38 Rust crates marked N/A for freestanding WASM32?
+All 340 benchmarked Blood libraries compile to freestanding wasm32-unknown-unknown with 0 host imports. The 38 upstream Rust crates either fail freestanding compilation or require wasm-bindgen and host imports.
+
+### Are Blood-Libs cryptography and parser libraries audited for production use?
+Treat this collection as pre-alpha research software. Upstream Blood v0.0.26 has documented ownership-checker gaps, and cryptography ports pass official test vectors without independent third-party security audits.
+
+### Why are 7 Wave 41 libraries marked Benchmark pending?
+The latest verified results.json snapshot covers 340 libraries. The 7 Wave 41 libraries (aes-kw, blake3, comfy-table, fixed, i-overlay, lexopt, paseto) are published with documentation and API indexes and await formal benchmark ingestion with SHA-256 fixture and FNV-1a parity verification.
+
+### Who maintains and sponsors Blood-Libs, and what licenses are used?
+Blood-Libs is maintained and sponsored by Nerd Ofertas and hosted on GitHub. Individual packages use open-source licenses (primarily MIT and Apache-2.0) with upstream attributions recorded in each repository's NOTICE.md.
+
+## Full Catalog
+- `minijinja` (v0.2.0, Parsers & Compilers, Apache-2.0): native 2.17x Rust/Blood, WASM 182.1 KiB, ELF -40% | `blood pkg add github:Blood-Libs/minijinja@v0.2.0` | https://blood-libs.github.io/minijinja/
+- `jsonschema` (v0.2.0, Data & Serialization, MIT): native 1.77x Rust/Blood, WASM 292.8 KiB, ELF -77% | `blood pkg add github:Blood-Libs/jsonschema@v0.2.0` | https://blood-libs.github.io/jsonschema/
+- `cel` (v0.2.0, Parsers & Compilers, MIT): native 3.49x Rust/Blood, WASM 264.9 KiB, ELF -60% | `blood pkg add github:Blood-Libs/cel@v0.2.0` | https://blood-libs.github.io/cel/
+- `xlsx` (v0.2.0, Data & Serialization, MIT): native 1.24x Rust/Blood, WASM 214.3 KiB, ELF -56% | `blood pkg add github:Blood-Libs/xlsx@v0.2.0` | https://blood-libs.github.io/xlsx/
+- `mail-parser` (v0.2.4, Web, HTTP & Email, Apache-2.0): native 1.03x Rust/Blood, WASM 83.6 KiB, ELF -46% | `blood pkg add github:Blood-Libs/mail-parser@v0.2.4 --name mail_parser` | https://blood-libs.github.io/mail-parser/
+- `web-feeds` (v0.2.0, Web, HTTP & Email, MIT): native 4.99x Rust/Blood, WASM 177.4 KiB, ELF -73% | `blood pkg add github:Blood-Libs/web-feeds@v0.2.0 --name web_feeds` | https://blood-libs.github.io/web-feeds/
+- `sqlparser` (v0.2.0, Parsers & Compilers, Apache-2.0): native 6.53x Rust/Blood, WASM 56.8 KiB, ELF -85% | `blood pkg add github:Blood-Libs/sqlparser@v0.2.0` | https://blood-libs.github.io/sqlparser/
+- `taffy` (v0.2.0, Media, 3D & Graphics, MIT): native 1.18x Rust/Blood, WASM 49.7 KiB, ELF -51% | `blood pkg add github:Blood-Libs/taffy@v0.2.0` | https://blood-libs.github.io/taffy/
+- `rrule` (v0.2.0, Parsers & Compilers, Apache-2.0): native 3.60x Rust/Blood, WASM 68.2 KiB, ELF -87% | `blood pkg add github:Blood-Libs/rrule@v0.2.0` | https://blood-libs.github.io/rrule/
+- `acp` (v0.2.0, Wire & Network Protocols, Apache-2.0): native 1.81x Rust/Blood, WASM 169.3 KiB, ELF -19% | `blood pkg add github:Blood-Libs/acp@v0.2.0` | https://blood-libs.github.io/acp/
+- `tantivy` (v0.2.0, Text, Search & Unicode, MIT): native 2.81x Rust/Blood, WASM 130.2 KiB, ELF -82% | `blood pkg add github:Blood-Libs/tantivy@v0.2.0` | https://blood-libs.github.io/tantivy/
+- `oxc-parser` (v0.2.1, Parsers & Compilers, MIT): native 1.26x Rust/Blood, WASM 80.6 KiB, ELF -65% | `blood pkg add github:Blood-Libs/oxc-parser@v0.2.1 --name oxc_parser` | https://blood-libs.github.io/oxc-parser/
+- `geo-rstar` (v0.2.1, Geospatial & Geometry, MIT): native 1.14x Rust/Blood, WASM 19.2 KiB, ELF -42% | `blood pkg add github:Blood-Libs/geo-rstar@v0.2.1 --name geo_rstar` | https://blood-libs.github.io/geo-rstar/
+- `xml-encoding` (v0.2.0, Parsers & Compilers, Apache-2.0): native 1.17x Rust/Blood, WASM 87.7 KiB, ELF -14% | `blood pkg add github:Blood-Libs/xml-encoding@v0.2.0 --name xml_encoding` | https://blood-libs.github.io/xml-encoding/
+- `jaq` (v0.1.0, Parsers & Compilers, MIT): native 11.24x Rust/Blood, WASM 423.3 KiB, ELF +38% | `blood pkg add github:Blood-Libs/jaq@v0.1.0` | https://blood-libs.github.io/jaq/
+- `whatwg-url` (v0.2.0, Web, HTTP & Email, MIT): native 1.67x Rust/Blood, WASM 41.9 KiB, ELF -47% | `blood pkg add github:Blood-Libs/whatwg-url@v0.2.0 --name whatwg_url` | https://blood-libs.github.io/whatwg-url/
+- `tiktoken` (v0.1.0, Text, Search & Unicode, MIT): native 4.56x Rust/Blood, WASM 50.8 KiB, ELF -65% | `blood pkg add github:Blood-Libs/tiktoken@v0.1.0` | https://blood-libs.github.io/tiktoken/
+- `graphql-parser` (v0.1.0, Parsers & Compilers, MIT): native 3.03x Rust/Blood, WASM 55.1 KiB, ELF -52% | `blood pkg add github:Blood-Libs/graphql-parser@v0.1.0 --name graphql_parser` | https://blood-libs.github.io/graphql-parser/
+- `hcl` (v0.1.0, Parsers & Compilers, MIT): native 2.13x Rust/Blood, WASM 65.0 KiB, ELF -51% | `blood pkg add github:Blood-Libs/hcl@v0.1.0` | https://blood-libs.github.io/hcl/
+- `qrcode` (v0.2.0, Media, 3D & Graphics, MIT): native 64.52x Rust/Blood, WASM 18.3 KiB, ELF -36% | `blood pkg add github:Blood-Libs/qrcode@v0.2.0` | https://blood-libs.github.io/qrcode/
+- `wasmparser` (v0.2.0, Parsers & Compilers, Apache-2.0): native 1.43x Rust/Blood, WASM 39.8 KiB, ELF -57% | `blood pkg add github:Blood-Libs/wasmparser@v0.2.0` | https://blood-libs.github.io/wasmparser/
+- `fst` (v0.2.0, Text, Search & Unicode, MIT): native 2.34x Rust/Blood, WASM 60.7 KiB, ELF -27% | `blood pkg add github:Blood-Libs/fst@v0.2.0` | https://blood-libs.github.io/fst/
+- `jsonpath` (v0.1.0, Data & Serialization, MIT): native 10.53x Rust/Blood, WASM 222.3 KiB, ELF -47% | `blood pkg add github:Blood-Libs/jsonpath@v0.1.0` | https://blood-libs.github.io/jsonpath/
+- `uuid-ulid` (v0.2.0, Math, DSP & Stats, MIT): native 1.41x Rust/Blood, WASM 9.5 KiB, ELF -46% | `blood pkg add github:Blood-Libs/uuid-ulid@v0.2.0 --name uuid_ulid` | https://blood-libs.github.io/uuid-ulid/
+- `zstd` (v0.2.0, Compression & Archives, MIT): native 2.56x Rust/Blood, WASM 24.7 KiB, ELF -41% | `blood pkg add github:Blood-Libs/zstd@v0.2.0` | https://blood-libs.github.io/zstd/
+- `fluent` (v0.2.0, Parsers & Compilers, Apache-2.0): native 1.34x Rust/Blood, WASM 84.2 KiB, ELF -27% | `blood pkg add github:Blood-Libs/fluent@v0.2.0` | https://blood-libs.github.io/fluent/
+- `unicode-text` (v0.2.0, Text, Search & Unicode, MIT): native 3.19x Rust/Blood, WASM 85.8 KiB, ELF -32% | `blood pkg add github:Blood-Libs/unicode-text@v0.2.0 --name unicode_text` | https://blood-libs.github.io/unicode-text/
+- `kdl` (v0.1.0, Data & Serialization, Apache-2.0): native 26.99x Rust/Blood, WASM 57.7 KiB, ELF -50% | `blood pkg add github:Blood-Libs/kdl@v0.1.0` | https://blood-libs.github.io/kdl/
+- `crdt` (v0.2.0, Parsers & Compilers, Apache-2.0): native 8.21x Rust/Blood, WASM 19.9 KiB, ELF -42% | `blood pkg add github:Blood-Libs/crdt@v0.2.0` | https://blood-libs.github.io/crdt/
+- `promql` (v0.1.0, Parsers & Compilers, Apache-2.0): native 3.82x Rust/Blood, WASM 215.6 KiB, ELF -56% | `blood pkg add github:Blood-Libs/promql@v0.1.0` | https://blood-libs.github.io/promql/
+- `ron` (v0.1.0, Data & Serialization, Apache-2.0): native 1.99x Rust/Blood, WASM 57.3 KiB, ELF -23% | `blood pkg add github:Blood-Libs/ron@v0.1.0` | https://blood-libs.github.io/ron/
+- `handlebars` (v0.1.0, Parsers & Compilers, MIT): native 1.70x Rust/Blood, WASM 98.8 KiB, ELF -43% | `blood pkg add github:Blood-Libs/handlebars@v0.1.0` | https://blood-libs.github.io/handlebars/
+- `calcard` (v0.1.0, Web, HTTP & Email, Apache-2.0): native 2.01x Rust/Blood, WASM 75.9 KiB, ELF -34% | `blood pkg add github:Blood-Libs/calcard@v0.1.0` | https://blood-libs.github.io/calcard/
+- `bson` (v0.1.0, Data & Serialization, MIT): native 1.57x Rust/Blood, WASM 25.1 KiB, ELF -42% | `blood pkg add github:Blood-Libs/bson@v0.1.0` | https://blood-libs.github.io/bson/
+- `jmespath` (v0.2.0, Parsers & Compilers, MIT): native 0.47x Rust/Blood, WASM 136.3 KiB, ELF +17% | `blood pkg add github:Blood-Libs/jmespath@v0.2.0` | https://blood-libs.github.io/jmespath/
+- `base58-bech32` (v0.1.0, Math, DSP & Stats, MIT): native 7.10x Rust/Blood, WASM 14.8 KiB, ELF -43% | `blood pkg add github:Blood-Libs/base58-bech32@v0.1.0 --name base58_bech32` | https://blood-libs.github.io/base58-bech32/
+- `postcard` (v0.1.0, Data & Serialization, Apache-2.0): native 1.62x Rust/Blood, WASM 13.9 KiB, ELF -46% | `blood pkg add github:Blood-Libs/postcard@v0.1.0` | https://blood-libs.github.io/postcard/
+- `avro` (v0.1.0, Data & Serialization, Apache-2.0): native 2.83x Rust/Blood, WASM 79.7 KiB, ELF -53% | `blood pkg add github:Blood-Libs/avro@v0.1.0` | https://blood-libs.github.io/avro/
+- `liquid` (v0.1.0, Parsers & Compilers, MIT): native 5.69x Rust/Blood, WASM 138.0 KiB, ELF -78% | `blood pkg add github:Blood-Libs/liquid@v0.1.0` | https://blood-libs.github.io/liquid/
+- `casbin` (v0.2.0, Systems, Binaries & Infra, Apache-2.0): native 31.45x Rust/Blood, WASM 283.9 KiB, ELF -58% | `blood pkg add github:Blood-Libs/casbin@v0.2.0` | https://blood-libs.github.io/casbin/
+- `prql` (v0.1.0, Parsers & Compilers, Apache-2.0): native 52.84x Rust/Blood, WASM 147.2 KiB, ELF -91% | `blood pkg add github:Blood-Libs/prql@v0.1.0` | https://blood-libs.github.io/prql/
+- `json5` (v0.1.0, Data & Serialization, MIT): native 2.90x Rust/Blood, WASM 37.5 KiB, ELF -41% | `blood pkg add github:Blood-Libs/json5@v0.1.0` | https://blood-libs.github.io/json5/
+- `textwrap` (v0.1.0, Text, Search & Unicode, MIT): native 1.46x Rust/Blood, WASM 23.7 KiB, ELF -38% | `blood pkg add github:Blood-Libs/textwrap@v0.1.0` | https://blood-libs.github.io/textwrap/
+- `spdx` (v0.1.0, Parsers & Compilers, Apache-2.0): native 1.29x Rust/Blood, WASM 28.5 KiB, ELF -51% | `blood pkg add github:Blood-Libs/spdx@v0.1.0` | https://blood-libs.github.io/spdx/
+- `html5` (v0.1.0, Parsers & Compilers, MIT): native 2.81x Rust/Blood, WASM 71.4 KiB, ELF -70% | `blood pkg add github:Blood-Libs/html5@v0.1.0` | https://blood-libs.github.io/html5/
+- `geohash-olc` (v0.2.0, Geospatial & Geometry, Apache-2.0): native 4.58x Rust/Blood, WASM 12.1 KiB, ELF -48% | `blood pkg add github:Blood-Libs/geohash-olc@v0.2.0 --name geohash_olc` | https://blood-libs.github.io/geohash-olc/
+- `raft` (v0.1.0, Cryptography & Auth, Apache-2.0): native 1.39x Rust/Blood, WASM 30.4 KiB, ELF -57% | `blood pkg add github:Blood-Libs/raft@v0.1.0` | https://blood-libs.github.io/raft/
+- `rego` (v0.2.0, Parsers & Compilers, Apache-2.0): native 20.06x Rust/Blood, WASM 370.4 KiB, ELF -27% | `blood pkg add github:Blood-Libs/rego@v0.2.0` | https://blood-libs.github.io/rego/
+- `jsonnet` (v0.2.0, Data & Serialization, MIT): native 3.05x Rust/Blood, WASM 256.4 KiB, ELF -56% | `blood pkg add github:Blood-Libs/jsonnet@v0.2.0` | https://blood-libs.github.io/jsonnet/
+- `ion` (v0.1.0, Data & Serialization, Apache-2.0): native 2.04x Rust/Blood, WASM 65.6 KiB, ELF -56% | `blood pkg add github:Blood-Libs/ion@v0.1.0` | https://blood-libs.github.io/ion/
+- `ini` (v0.1.0, Data & Serialization, MIT): native 1.21x Rust/Blood, WASM 16.7 KiB, ELF -45% | `blood pkg add github:Blood-Libs/ini@v0.1.0` | https://blood-libs.github.io/ini/
+- `sexpr-edn` (v0.1.0, Data & Serialization, Apache-2.0): native 2.09x Rust/Blood, WASM 47.5 KiB, ELF -42% | `blood pkg add github:Blood-Libs/sexpr-edn@v0.1.0 --name sexpr_edn` | https://blood-libs.github.io/sexpr-edn/
+- `uri-template` (v0.1.0, Web, HTTP & Email, Apache-2.0): native 2.55x Rust/Blood, WASM 27.7 KiB, ELF -43% | `blood pkg add github:Blood-Libs/uri-template@v0.1.0 --name uri_template` | https://blood-libs.github.io/uri-template/
+- `phf` (v0.2.0, Math, DSP & Stats, MIT): native 1.35x Rust/Blood, WASM 15.9 KiB, ELF -46% | `blood pkg add github:Blood-Libs/phf@v0.2.0` | https://blood-libs.github.io/phf/
+- `wkt-wkb` (v0.1.0, Geospatial & Geometry, Apache-2.0): native 1.27x Rust/Blood, WASM 28.0 KiB, ELF -41% | `blood pkg add github:Blood-Libs/wkt-wkb@v0.1.0 --name wkt_wkb` | https://blood-libs.github.io/wkt-wkb/
+- `ssh-key` (v0.1.0, Cryptography & Auth, Apache-2.0): native 1.78x Rust/Blood, WASM 19.8 KiB, ELF -46% | `blood pkg add github:Blood-Libs/ssh-key@v0.1.0 --name ssh_key` | https://blood-libs.github.io/ssh-key/
+- `cddl` (v0.1.0, Data & Serialization, MIT): native 18.50x Rust/Blood, WASM 322.2 KiB, ELF -45% | `blood pkg add github:Blood-Libs/cddl@v0.1.0` | https://blood-libs.github.io/cddl/
+- `biblatex` (v0.2.0, Parsers & Compilers, Apache-2.0): native 5.10x Rust/Blood, WASM 82.6 KiB, ELF -12% | `blood pkg add github:Blood-Libs/biblatex@v0.2.0` | https://blood-libs.github.io/biblatex/
+- `pest` (v0.1.0, Parsers & Compilers, Apache-2.0): native 1.80x Rust/Blood, WASM 55.5 KiB, ELF -71% | `blood pkg add github:Blood-Libs/pest@v0.1.0` | https://blood-libs.github.io/pest/
+- `capnp` (v0.2.0, Data & Serialization, MIT): native 1.29x Rust/Blood, WASM 17.9 KiB, ELF -46% | `blood pkg add github:Blood-Libs/capnp@v0.2.0` | https://blood-libs.github.io/capnp/
+- `purl-cpe` (v0.1.0, Systems, Binaries & Infra, MIT): native 2.22x Rust/Blood, WASM 27.7 KiB, ELF -43% | `blood pkg add github:Blood-Libs/purl-cpe@v0.1.0 --name purl_cpe` | https://blood-libs.github.io/purl-cpe/
+- `jiff` (v0.2.0, Systems, Binaries & Infra, MIT): native 1.37x Rust/Blood, WASM 20.0 KiB, ELF -66% | `blood pkg add github:Blood-Libs/jiff@v0.2.0` | https://blood-libs.github.io/jiff/
+- `wat` (v0.1.0, Parsers & Compilers, Apache-2.0): native 2.29x Rust/Blood, WASM 85.7 KiB, ELF -57% | `blood pkg add github:Blood-Libs/wat@v0.1.0` | https://blood-libs.github.io/wat/
+- `pep440-pep508` (v0.1.0, Parsers & Compilers, Apache-2.0): native 6.02x Rust/Blood, WASM 34.1 KiB, ELF -89% | `blood pkg add github:Blood-Libs/pep440-pep508@v0.1.0 --name pep440_pep508` | https://blood-libs.github.io/pep440-pep508/
+- `dockerfile` (v0.1.0, Parsers & Compilers, MIT): native 2.34x Rust/Blood, WASM 42.6 KiB, ELF -85% | `blood pkg add github:Blood-Libs/dockerfile@v0.1.0` | https://blood-libs.github.io/dockerfile/
+- `orgize` (v0.1.0, Parsers & Compilers, MIT): native 3.94x Rust/Blood, WASM 66.5 KiB, ELF -47% | `blood pkg add github:Blood-Libs/orgize@v0.1.0` | https://blood-libs.github.io/orgize/
+- `rhai` (v0.1.0, Parsers & Compilers, Apache-2.0): native 1.10x Rust/Blood, WASM 182.0 KiB, ELF -69% | `blood pkg add github:Blood-Libs/rhai@v0.1.0` | https://blood-libs.github.io/rhai/
+- `syslog-cef` (v0.1.0, Parsers & Compilers, Apache-2.0): native 1.54x Rust/Blood, WASM 13.2 KiB, ELF -75% | `blood pkg add github:Blood-Libs/syslog-cef@v0.1.0 --name syslog_cef` | https://blood-libs.github.io/syslog-cef/
+- `fin-ids` (v0.1.0, Wire & Network Protocols, MIT): native 1.43x Rust/Blood, WASM 4.1 KiB, ELF -51% | `blood pkg add github:Blood-Libs/fin-ids@v0.1.0 --name fin_ids` | https://blood-libs.github.io/fin-ids/
+- `bencode-torrent` (v0.1.0, Data & Serialization, MIT): native 1.93x Rust/Blood, WASM 8.0 KiB, ELF -51% | `blood pkg add github:Blood-Libs/bencode-torrent@v0.1.0 --name bencode_torrent` | https://blood-libs.github.io/bencode-torrent/
+- `starlark` (v0.1.0, Parsers & Compilers, Apache-2.0): native 1.01x Rust/Blood, WASM 181.6 KiB, ELF -86% | `blood pkg add github:Blood-Libs/starlark@v0.1.0` | https://blood-libs.github.io/starlark/
+- `http-sfv` (v0.1.0, Web, HTTP & Email, Apache-2.0): native 1.62x Rust/Blood, WASM 22.9 KiB, ELF -42% | `blood pkg add github:Blood-Libs/http-sfv@v0.1.0 --name http_sfv` | https://blood-libs.github.io/http-sfv/
+- `dns-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 2.15x Rust/Blood, WASM 26.2 KiB, ELF -60% | `blood pkg add github:Blood-Libs/dns-wire@v0.1.0 --name dns_wire` | https://blood-libs.github.io/dns-wire/
+- `wit-parser` (v0.1.0, Parsers & Compilers, Apache-2.0): native 1.52x Rust/Blood, WASM 109.4 KiB, ELF -24% | `blood pkg add github:Blood-Libs/wit-parser@v0.1.0 --name wit_parser` | https://blood-libs.github.io/wit-parser/
+- `cose` (v0.1.0, Cryptography & Auth, Apache-2.0): native 1.47x Rust/Blood, WASM 33.9 KiB, ELF -31% | `blood pkg add github:Blood-Libs/cose@v0.1.0` | https://blood-libs.github.io/cose/
+- `noodles-bio` (v0.1.0, Systems, Binaries & Infra, MIT): native 2.00x Rust/Blood, WASM 42.9 KiB, ELF -65% | `blood pkg add github:Blood-Libs/noodles-bio@v0.1.0 --name noodles_bio` | https://blood-libs.github.io/noodles-bio/
+- `rnix` (v0.1.0, Parsers & Compilers, MIT): native 2.70x Rust/Blood, WASM 28.8 KiB, ELF -37% | `blood pkg add github:Blood-Libs/rnix@v0.1.0` | https://blood-libs.github.io/rnix/
+- `openapi` (v0.1.0, Web, HTTP & Email, Apache-2.0): native 1.36x Rust/Blood, WASM 116.2 KiB, ELF -42% | `blood pkg add github:Blood-Libs/openapi@v0.1.0` | https://blood-libs.github.io/openapi/
+- `djot` (v0.2.0, Parsers & Compilers, MIT): native 1.65x Rust/Blood, WASM 60.1 KiB, ELF -24% | `blood pkg add github:Blood-Libs/djot@v0.2.0` | https://blood-libs.github.io/djot/
+- `midly` (v0.2.0, Media, 3D & Graphics, MIT): native 1.04x Rust/Blood, WASM 6.8 KiB, ELF -49% | `blood pkg add github:Blood-Libs/midly@v0.2.0` | https://blood-libs.github.io/midly/
+- `flexbuffers` (v0.2.0, Data & Serialization, Apache-2.0): native 1.06x Rust/Blood, WASM 11.8 KiB, ELF -48% | `blood pkg add github:Blood-Libs/flexbuffers@v0.2.0` | https://blood-libs.github.io/flexbuffers/
+- `json-logic` (v0.2.0, Parsers & Compilers, Apache-2.0): native 0.64x Rust/Blood, WASM 118.5 KiB, ELF -67% | `blood pkg add github:Blood-Libs/json-logic@v0.2.0 --name json_logic` | https://blood-libs.github.io/json-logic/
+- `totp-otp` (v0.2.0, Cryptography & Auth, MIT): native 1.65x Rust/Blood, WASM 35.3 KiB, ELF -50% | `blood pkg add github:Blood-Libs/totp-otp@v0.2.0 --name totp_otp` | https://blood-libs.github.io/totp-otp/
+- `mvt-polyline` (v0.2.0, Geospatial & Geometry, Apache-2.0): native 1.37x Rust/Blood, WASM 9.0 KiB, ELF -49% | `blood pkg add github:Blood-Libs/mvt-polyline@v0.2.0 --name mvt_polyline` | https://blood-libs.github.io/mvt-polyline/
+- `ldap-scim` (v0.1.0, Wire & Network Protocols, MIT): native 17.02x Rust/Blood, WASM 14.8 KiB, ELF -85% | `blood pkg add github:Blood-Libs/ldap-scim@v0.1.0 --name ldap_scim` | https://blood-libs.github.io/ldap-scim/
+- `vtt-srt` (v0.2.0, Web, HTTP & Email, MIT): native 1.84x Rust/Blood, WASM 18.3 KiB, ELF -41% | `blood pkg add github:Blood-Libs/vtt-srt@v0.2.0 --name vtt_srt` | https://blood-libs.github.io/vtt-srt/
+- `graphviz-dot` (v0.1.0, Media, 3D & Graphics, MIT): native 2.07x Rust/Blood, WASM 18.2 KiB, ELF -43% | `blood pkg add github:Blood-Libs/graphviz-dot@v0.1.0 --name graphviz_dot` | https://blood-libs.github.io/graphviz-dot/
+- `stl-obj-gcode` (v0.1.0, Media, 3D & Graphics, MIT): native 1.09x Rust/Blood, WASM 28.2 KiB, ELF -49% | `blood pkg add github:Blood-Libs/stl-obj-gcode@v0.1.0 --name stl_obj_gcode` | https://blood-libs.github.io/stl-obj-gcode/
+- `fix-protocol` (v0.1.0, Wire & Network Protocols, MIT): native 1.82x Rust/Blood, WASM 3.0 KiB, ELF -53% | `blood pkg add github:Blood-Libs/fix-protocol@v0.1.0 --name fix_protocol` | https://blood-libs.github.io/fix-protocol/
+- `dmarc-spf-dkim` (v0.2.0, Web, HTTP & Email, MIT): native 1.61x Rust/Blood, WASM 12.9 KiB, ELF -47% | `blood pkg add github:Blood-Libs/dmarc-spf-dkim@v0.2.0 --name dmarc_spf_dkim` | https://blood-libs.github.io/dmarc-spf-dkim/
+- `hl7-v2` (v0.1.0, Parsers & Compilers, MIT): native 1.60x Rust/Blood, WASM 12.3 KiB, ELF -50% | `blood pkg add github:Blood-Libs/hl7-v2@v0.1.0 --name hl7_v2` | https://blood-libs.github.io/hl7-v2/
+- `edi-x12-edifact` (v0.2.0, Parsers & Compilers, MIT): native 1.92x Rust/Blood, WASM 18.3 KiB, ELF -46% | `blood pkg add github:Blood-Libs/edi-x12-edifact@v0.2.0 --name edi_x12_edifact` | https://blood-libs.github.io/edi-x12-edifact/
+- `exif-tiff` (v0.1.0, Media, 3D & Graphics, MIT): native 2.65x Rust/Blood, WASM 11.5 KiB, ELF -55% | `blood pkg add github:Blood-Libs/exif-tiff@v0.1.0 --name exif_tiff` | https://blood-libs.github.io/exif-tiff/
+- `css-syntax` (v0.2.0, Parsers & Compilers, MIT): native 0.52x Rust/Blood, WASM 46.7 KiB, ELF -25% | `blood pkg add github:Blood-Libs/css-syntax@v0.2.0 --name css_syntax` | https://blood-libs.github.io/css-syntax/
+- `asciidoc` (v0.1.0, Parsers & Compilers, MIT): native 1.46x Rust/Blood, WASM 108.6 KiB, ELF -80% | `blood pkg add github:Blood-Libs/asciidoc@v0.1.0` | https://blood-libs.github.io/asciidoc/
+- `mgrs-utm` (v0.2.0, Geospatial & Geometry, MIT): native 2.29x Rust/Blood, WASM 11.9 KiB, ELF -48% | `blood pkg add github:Blood-Libs/mgrs-utm@v0.2.0 --name mgrs_utm` | https://blood-libs.github.io/mgrs-utm/
+- `mqtt-stomp` (v0.2.1, Wire & Network Protocols, MIT): native 0.88x Rust/Blood, WASM 13.6 KiB, ELF -48% | `blood pkg add github:Blood-Libs/mqtt-stomp@v0.2.1 --name mqtt_stomp` | https://blood-libs.github.io/mqtt-stomp/
+- `sip-sdp` (v0.1.0, Wire & Network Protocols, MIT): native 2.20x Rust/Blood, WASM 18.8 KiB, ELF -49% | `blood pkg add github:Blood-Libs/sip-sdp@v0.1.0 --name sip_sdp` | https://blood-libs.github.io/sip-sdp/
+- `chess-pgn-fen` (v0.2.0, Systems, Binaries & Infra, MIT): native 2.72x Rust/Blood, WASM 21.7 KiB, ELF -78% | `blood pkg add github:Blood-Libs/chess-pgn-fen@v0.2.0 --name chess_pgn_fen` | https://blood-libs.github.io/chess-pgn-fen/
+- `wasmi` (v0.2.0, Parsers & Compilers, Apache-2.0): native 0.94x Rust/Blood, WASM 74.9 KiB, ELF -65% | `blood pkg add github:Blood-Libs/wasmi@v0.2.0` | https://blood-libs.github.io/wasmi/
+- `bincode` (v0.1.0, Data & Serialization, MIT): native 1.30x Rust/Blood, WASM 18.3 KiB, ELF -32% | `blood pkg add github:Blood-Libs/bincode@v0.1.0` | https://blood-libs.github.io/bincode/
+- `hocon` (v0.1.0, Data & Serialization, MIT): native 179.86x Rust/Blood, WASM 73.4 KiB, ELF -83% | `blood pkg add github:Blood-Libs/hocon@v0.1.0` | https://blood-libs.github.io/hocon/
+- `rdf-turtle` (v0.1.0, Parsers & Compilers, MIT): native 4.75x Rust/Blood, WASM 36.6 KiB, ELF -46% | `blood pkg add github:Blood-Libs/rdf-turtle@v0.1.0 --name rdf_turtle` | https://blood-libs.github.io/rdf-turtle/
+- `sparql-parser` (v0.1.0, Parsers & Compilers, MIT): native 3.72x Rust/Blood, WASM 64.4 KiB, ELF -40% | `blood pkg add github:Blood-Libs/sparql-parser@v0.1.0 --name sparql_parser` | https://blood-libs.github.io/sparql-parser/
+- `nmea-ais` (v0.1.0, Geospatial & Geometry, MIT): native 2.21x Rust/Blood, WASM 13.0 KiB, ELF -60% | `blood pkg add github:Blood-Libs/nmea-ais@v0.1.0 --name nmea_ais` | https://blood-libs.github.io/nmea-ais/
+- `gpx-kml` (v0.1.0, Geospatial & Geometry, MIT): native 19.82x Rust/Blood, WASM 46.8 KiB, ELF -46% | `blood pkg add github:Blood-Libs/gpx-kml@v0.1.0 --name gpx_kml` | https://blood-libs.github.io/gpx-kml/
+- `openpgp-wire` (v0.1.0, Cryptography & Auth, MIT): native 2.70x Rust/Blood, WASM 31.3 KiB, ELF -81% | `blood pkg add github:Blood-Libs/openpgp-wire@v0.1.0 --name openpgp_wire` | https://blood-libs.github.io/openpgp-wire/
+- `pcap-ether` (v0.1.0, Wire & Network Protocols, MIT): native 0.94x Rust/Blood, WASM 5.1 KiB, ELF -51% | `blood pkg add github:Blood-Libs/pcap-ether@v0.1.0 --name pcap_ether` | https://blood-libs.github.io/pcap-ether/
+- `typst-syntax` (v0.1.0, Parsers & Compilers, Apache-2.0): native 2.54x Rust/Blood, WASM 38.2 KiB, ELF -47% | `blood pkg add github:Blood-Libs/typst-syntax@v0.1.0 --name typst_syntax` | https://blood-libs.github.io/typst-syntax/
+- `flatbuffers` (v0.1.0, Data & Serialization, Apache-2.0): native 2.62x Rust/Blood, WASM 12.1 KiB, ELF -49% | `blood pkg add github:Blood-Libs/flatbuffers@v0.1.0` | https://blood-libs.github.io/flatbuffers/
+- `audio-tags` (v0.1.0, Media, 3D & Graphics, MIT): native 2.91x Rust/Blood, WASM 18.7 KiB, ELF -62% | `blood pkg add github:Blood-Libs/audio-tags@v0.1.0 --name audio_tags` | https://blood-libs.github.io/audio-tags/
+- `h3-hex` (v0.1.0, Geospatial & Geometry, Apache-2.0): native 4.07x Rust/Blood, WASM 15.1 KiB, ELF -46% | `blood pkg add github:Blood-Libs/h3-hex@v0.1.0 --name h3_hex` | https://blood-libs.github.io/h3-hex/
+- `imap-smtp-wire` (v0.1.0, Web, HTTP & Email, MIT): native 1.55x Rust/Blood, WASM 35.7 KiB, ELF -47% | `blood pkg add github:Blood-Libs/imap-smtp-wire@v0.1.0 --name imap_smtp_wire` | https://blood-libs.github.io/imap-smtp-wire/
+- `thrift-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 1.72x Rust/Blood, WASM 14.0 KiB, ELF -41% | `blood pkg add github:Blood-Libs/thrift-wire@v0.1.0 --name thrift_wire` | https://blood-libs.github.io/thrift-wire/
+- `java-classfile` (v0.1.0, Systems, Binaries & Infra, MIT): native 2.53x Rust/Blood, WASM 34.6 KiB, ELF -41% | `blood pkg add github:Blood-Libs/java-classfile@v0.1.0 --name java_classfile` | https://blood-libs.github.io/java-classfile/
+- `bzip2` (v0.1.0, Compression & Archives, MIT): native 1.22x Rust/Blood, WASM 9.8 KiB, ELF -54% | `blood pkg add github:Blood-Libs/bzip2@v0.1.0` | https://blood-libs.github.io/bzip2/
+- `python-ast` (v0.1.0, Parsers & Compilers, MIT): native 5.00x Rust/Blood, WASM 75.5 KiB, ELF -81% | `blood pkg add github:Blood-Libs/python-ast@v0.1.0 --name python_ast` | https://blood-libs.github.io/python-ast/
+- `shapefile-dbf` (v0.1.0, Geospatial & Geometry, MIT): native 1.86x Rust/Blood, WASM 6.8 KiB, ELF -52% | `blood pkg add github:Blood-Libs/shapefile-dbf@v0.1.0 --name shapefile_dbf` | https://blood-libs.github.io/shapefile-dbf/
+- `dicom-wire` (v0.1.0, Media, 3D & Graphics, MIT): native 2.85x Rust/Blood, WASM 17.8 KiB, ELF -83% | `blood pkg add github:Blood-Libs/dicom-wire@v0.1.0 --name dicom_wire` | https://blood-libs.github.io/dicom-wire/
+- `ttf-opentype` (v0.1.0, Media, 3D & Graphics, MIT): native 1.00x Rust/Blood, WASM 21.1 KiB, ELF -50% | `blood pkg add github:Blood-Libs/ttf-opentype@v0.1.0 --name ttf_opentype` | https://blood-libs.github.io/ttf-opentype/
+- `amqp-wire` (v0.1.0, Wire & Network Protocols, MIT): native 1.44x Rust/Blood, WASM 22.2 KiB, ELF -45% | `blood pkg add github:Blood-Libs/amqp-wire@v0.1.0 --name amqp_wire` | https://blood-libs.github.io/amqp-wire/
+- `mysql-wire` (v0.1.0, Wire & Network Protocols, MIT): native 1.32x Rust/Blood, WASM 6.7 KiB, ELF -52% | `blood pkg add github:Blood-Libs/mysql-wire@v0.1.0 --name mysql_wire` | https://blood-libs.github.io/mysql-wire/
+- `bgp-mrt-wire` (v0.1.0, Wire & Network Protocols, MIT): native 2.27x Rust/Blood, WASM 17.9 KiB, ELF -63% | `blood pkg add github:Blood-Libs/bgp-mrt-wire@v0.1.0 --name bgp_mrt_wire` | https://blood-libs.github.io/bgp-mrt-wire/
+- `socks-proxy-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 1.82x Rust/Blood, WASM 33.5 KiB, ELF -42% | `blood pkg add github:Blood-Libs/socks-proxy-wire@v0.1.0 --name socks_proxy_wire` | https://blood-libs.github.io/socks-proxy-wire/
+- `sourcemap` (v0.1.0, Systems, Binaries & Infra, BSD-3-Clause): native 1.23x Rust/Blood, WASM 32.4 KiB, ELF -44% | `blood pkg add github:Blood-Libs/sourcemap@v0.1.0` | https://blood-libs.github.io/sourcemap/
+- `mp4-isobmff` (v0.1.0, Media, 3D & Graphics, MIT): native 2.98x Rust/Blood, WASM 28.8 KiB, ELF -45% | `blood pkg add github:Blood-Libs/mp4-isobmff@v0.1.0 --name mp4_isobmff` | https://blood-libs.github.io/mp4-isobmff/
+- `cedar-policy` (v0.1.0, Parsers & Compilers, Apache-2.0): native 15.16x Rust/Blood, WASM 106.5 KiB, ELF -85% | `blood pkg add github:Blood-Libs/cedar-policy@v0.1.0 --name cedar_policy` | https://blood-libs.github.io/cedar-policy/
+- `gltf-glb` (v0.1.0, Media, 3D & Graphics, MIT): native 1.51x Rust/Blood, WASM 62.9 KiB, ELF -18% | `blood pkg add github:Blood-Libs/gltf-glb@v0.1.0 --name gltf_glb` | https://blood-libs.github.io/gltf-glb/
+- `rtp-rtcp` (v0.1.0, Wire & Network Protocols, MIT): native 1.11x Rust/Blood, WASM 4.5 KiB, ELF -51% | `blood pkg add github:Blood-Libs/rtp-rtcp@v0.1.0 --name rtp_rtcp` | https://blood-libs.github.io/rtp-rtcp/
+- `kafka-wire` (v0.1.0, Wire & Network Protocols, MIT): native 1.73x Rust/Blood, WASM 42.4 KiB, ELF -55% | `blood pkg add github:Blood-Libs/kafka-wire@v0.1.0 --name kafka_wire` | https://blood-libs.github.io/kafka-wire/
+- `warc-archive` (v0.1.0, Parsers & Compilers, MIT): native 1.99x Rust/Blood, WASM 6.4 KiB, ELF -55% | `blood pkg add github:Blood-Libs/warc-archive@v0.1.0 --name warc_archive` | https://blood-libs.github.io/warc-archive/
+- `snmp-ber` (v0.1.0, Wire & Network Protocols, MIT): native 1.35x Rust/Blood, WASM 11.9 KiB, ELF -43% | `blood pkg add github:Blood-Libs/snmp-ber@v0.1.0 --name snmp_ber` | https://blood-libs.github.io/snmp-ber/
+- `ihex-srec` (v0.1.0, Media, 3D & Graphics, MIT): native 5.26x Rust/Blood, WASM 3.8 KiB, ELF -50% | `blood pkg add github:Blood-Libs/ihex-srec@v0.1.0 --name ihex_srec` | https://blood-libs.github.io/ihex-srec/
+- `stun-turn-wire` (v0.1.0, Wire & Network Protocols, MIT): native 1.20x Rust/Blood, WASM 7.5 KiB, ELF -52% | `blood pkg add github:Blood-Libs/stun-turn-wire@v0.1.0 --name stun_turn_wire` | https://blood-libs.github.io/stun-turn-wire/
+- `can-dbc` (v0.1.0, Parsers & Compilers, MIT): native 13.12x Rust/Blood, WASM 37.7 KiB, ELF -57% | `blood pkg add github:Blood-Libs/can-dbc@v0.1.0 --name can_dbc` | https://blood-libs.github.io/can-dbc/
+- `dhcp-wire` (v0.1.0, Wire & Network Protocols, MIT): native 3.26x Rust/Blood, WASM 6.3 KiB, ELF -59% | `blood pkg add github:Blood-Libs/dhcp-wire@v0.1.0 --name dhcp_wire` | https://blood-libs.github.io/dhcp-wire/
+- `coap-wire` (v0.1.0, Wire & Network Protocols, MIT): native 2.20x Rust/Blood, WASM 3.2 KiB, ELF -52% | `blood pkg add github:Blood-Libs/coap-wire@v0.1.0 --name coap_wire` | https://blood-libs.github.io/coap-wire/
+- `netflow-ipfix` (v0.1.0, Wire & Network Protocols, MIT): native 4.77x Rust/Blood, WASM 13.1 KiB, ELF -59% | `blood pkg add github:Blood-Libs/netflow-ipfix@v0.1.0 --name netflow_ipfix` | https://blood-libs.github.io/netflow-ipfix/
+- `smtlib2` (v0.1.0, Parsers & Compilers, MIT): native 7.72x Rust/Blood, WASM 21.0 KiB, ELF -57% | `blood pkg add github:Blood-Libs/smtlib2@v0.1.0` | https://blood-libs.github.io/smtlib2/
+- `vcd-waveform` (v0.1.0, Parsers & Compilers, MIT): native 4.24x Rust/Blood, WASM 33.2 KiB, ELF -40% | `blood pkg add github:Blood-Libs/vcd-waveform@v0.1.0 --name vcd_waveform` | https://blood-libs.github.io/vcd-waveform/
+- `wasm-encoder` (v0.1.0, Parsers & Compilers, Apache-2.0): native 1.74x Rust/Blood, WASM 15.3 KiB, ELF +30% | `blood pkg add github:Blood-Libs/wasm-encoder@v0.1.0 --name wasm_encoder` | https://blood-libs.github.io/wasm-encoder/
+- `zvariant-dbus` (v0.1.0, Data & Serialization, MIT): native 4.67x Rust/Blood, WASM 10.0 KiB, ELF -73% | `blood pkg add github:Blood-Libs/zvariant-dbus@v0.1.0 --name zvariant_dbus` | https://blood-libs.github.io/zvariant-dbus/
+- `bcp47-langtag` (v0.1.0, Parsers & Compilers, MIT): native 1.65x Rust/Blood, WASM 5.5 KiB, ELF -54% | `blood pkg add github:Blood-Libs/bcp47-langtag@v0.1.0 --name bcp47_langtag` | https://blood-libs.github.io/bcp47-langtag/
+- `ar-cpio-archive` (v0.1.0, Systems, Binaries & Infra, MIT): native 1.11x Rust/Blood, WASM 4.6 KiB, ELF -49% | `blood pkg add github:Blood-Libs/ar-cpio-archive@v0.1.0 --name ar_cpio_archive` | https://blood-libs.github.io/ar-cpio-archive/
+- `ply-mesh` (v0.1.0, Media, 3D & Graphics, MIT): native 6.80x Rust/Blood, WASM 30.2 KiB, ELF -53% | `blood pkg add github:Blood-Libs/ply-mesh@v0.1.0 --name ply_mesh` | https://blood-libs.github.io/ply-mesh/
+- `las-lidar` (v0.1.0, Geospatial & Geometry, MIT): native 2.91x Rust/Blood, WASM 3.6 KiB, ELF -60% | `blood pkg add github:Blood-Libs/las-lidar@v0.1.0 --name las_lidar` | https://blood-libs.github.io/las-lidar/
+- `ebml-mkv` (v0.1.0, Media, 3D & Graphics, MIT): native 1.19x Rust/Blood, WASM 6.5 KiB, ELF -48% | `blood pkg add github:Blood-Libs/ebml-mkv@v0.1.0 --name ebml_mkv` | https://blood-libs.github.io/ebml-mkv/
+- `modbus-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 2.16x Rust/Blood, WASM 5.1 KiB, ELF -51% | `blood pkg add github:Blood-Libs/modbus-wire@v0.1.0 --name modbus_wire` | https://blood-libs.github.io/modbus-wire/
+- `cfb-ole2` (v0.1.0, Systems, Binaries & Infra, MIT): native 1.42x Rust/Blood, WASM 7.3 KiB, ELF -57% | `blood pkg add github:Blood-Libs/cfb-ole2@v0.1.0 --name cfb_ole2` | https://blood-libs.github.io/cfb-ole2/
+- `safetensors` (v0.1.0, Parsers & Compilers, Apache-2.0): native 2.11x Rust/Blood, WASM 17.5 KiB, ELF -52% | `blood pkg add github:Blood-Libs/safetensors@v0.1.0` | https://blood-libs.github.io/safetensors/
+- `ogg-container` (v0.1.0, Media, 3D & Graphics, MIT): native 1.83x Rust/Blood, WASM 11.0 KiB, ELF -48% | `blood pkg add github:Blood-Libs/ogg-container@v0.1.0 --name ogg_container` | https://blood-libs.github.io/ogg-container/
+- `python-pickle` (v0.1.0, Data & Serialization, MIT): native 2.06x Rust/Blood, WASM 46.2 KiB, ELF -50% | `blood pkg add github:Blood-Libs/python-pickle@v0.1.0 --name python_pickle` | https://blood-libs.github.io/python-pickle/
+- `npy-tensor` (v0.1.0, Parsers & Compilers, MIT): native 2.49x Rust/Blood, WASM 8.0 KiB, ELF -73% | `blood pkg add github:Blood-Libs/npy-tensor@v0.1.0 --name npy_tensor` | https://blood-libs.github.io/npy-tensor/
+- `cab-archive` (v0.1.0, Compression & Archives, MIT): native 4.61x Rust/Blood, WASM 9.6 KiB, ELF -54% | `blood pkg add github:Blood-Libs/cab-archive@v0.1.0 --name cab_archive` | https://blood-libs.github.io/cab-archive/
+- `ktx2-dds` (v0.1.0, Parsers & Compilers, Apache-2.0): native 1.00x Rust/Blood, WASM 5.7 KiB, ELF -51% | `blood pkg add github:Blood-Libs/ktx2-dds@v0.1.0 --name ktx2_dds` | https://blood-libs.github.io/ktx2-dds/
+- `pdb-debug` (v0.1.0, Systems, Binaries & Infra, MIT): native 1.57x Rust/Blood, WASM 9.0 KiB, ELF -53% | `blood pkg add github:Blood-Libs/pdb-debug@v0.1.0 --name pdb_debug` | https://blood-libs.github.io/pdb-debug/
+- `rpm-package` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 1.42x Rust/Blood, WASM 5.5 KiB, ELF -55% | `blood pkg add github:Blood-Libs/rpm-package@v0.1.0 --name rpm_package` | https://blood-libs.github.io/rpm-package/
+- `dxf-cad` (v0.1.0, Parsers & Compilers, MIT): native 3.41x Rust/Blood, WASM 42.0 KiB, ELF -72% | `blood pkg add github:Blood-Libs/dxf-cad@v0.1.0 --name dxf_cad` | https://blood-libs.github.io/dxf-cad/
+- `rtsp-wire` (v0.1.0, Wire & Network Protocols, MIT): native 2.06x Rust/Blood, WASM 3.9 KiB, ELF -73% | `blood pkg add github:Blood-Libs/rtsp-wire@v0.1.0 --name rtsp_wire` | https://blood-libs.github.io/rtsp-wire/
+- `netlink-wire` (v0.1.0, Systems, Binaries & Infra, MIT): native 1.02x Rust/Blood, WASM 2.4 KiB, ELF -53% | `blood pkg add github:Blood-Libs/netlink-wire@v0.1.0 --name netlink_wire` | https://blood-libs.github.io/netlink-wire/
+- `ico-icns` (v0.1.0, Media, 3D & Graphics, MIT): native 1.27x Rust/Blood, WASM 9.6 KiB, ELF -61% | `blood pkg add github:Blood-Libs/ico-icns@v0.1.0 --name ico_icns` | https://blood-libs.github.io/ico-icns/
+- `exr-hdr` (v0.1.0, Media, 3D & Graphics, BSD-3-Clause): native 0.83x Rust/Blood, WASM 13.5 KiB, ELF -78% | `blood pkg add github:Blood-Libs/exr-hdr@v0.1.0 --name exr_hdr` | https://blood-libs.github.io/exr-hdr/
+- `mpeg2ts-wire` (v0.1.0, Media, 3D & Graphics, MIT): native 1.06x Rust/Blood, WASM 9.6 KiB, ELF -50% | `blood pkg add github:Blood-Libs/mpeg2ts-wire@v0.1.0 --name mpeg2ts_wire` | https://blood-libs.github.io/mpeg2ts-wire/
+- `radius-wire` (v0.1.0, Wire & Network Protocols, MIT): native 2.22x Rust/Blood, WASM 7.1 KiB, ELF -57% | `blood pkg add github:Blood-Libs/radius-wire@v0.1.0 --name radius_wire` | https://blood-libs.github.io/radius-wire/
+- `x11rb-wire` (v0.1.0, Wire & Network Protocols, MIT): native 1.23x Rust/Blood, WASM 9.2 KiB, ELF -54% | `blood pkg add github:Blood-Libs/x11rb-wire@v0.1.0 --name x11rb_wire` | https://blood-libs.github.io/x11rb-wire/
+- `psd-image` (v0.1.0, Media, 3D & Graphics, MIT): native 1.44x Rust/Blood, WASM 9.7 KiB, ELF -50% | `blood pkg add github:Blood-Libs/psd-image@v0.1.0 --name psd_image` | https://blood-libs.github.io/psd-image/
+- `dot-vox` (v0.1.0, Media, 3D & Graphics, MIT): native 1.68x Rust/Blood, WASM 8.2 KiB, ELF -53% | `blood pkg add github:Blood-Libs/dot-vox@v0.1.0 --name dot_vox` | https://blood-libs.github.io/dot-vox/
+- `tiled-tmx` (v0.1.0, Data & Serialization, MIT): native 1.38x Rust/Blood, WASM 63.6 KiB, ELF -47% | `blood pkg add github:Blood-Libs/tiled-tmx@v0.1.0 --name tiled_tmx` | https://blood-libs.github.io/tiled-tmx/
+- `gerber-pcb` (v0.1.0, Web, HTTP & Email, MIT): native 7.15x Rust/Blood, WASM 32.5 KiB, ELF -88% | `blood pkg add github:Blood-Libs/gerber-pcb@v0.1.0 --name gerber_pcb` | https://blood-libs.github.io/gerber-pcb/
+- `ipp-print` (v0.1.0, Wire & Network Protocols, MIT): native 3.19x Rust/Blood, WASM 4.0 KiB, ELF -54% | `blood pkg add github:Blood-Libs/ipp-print@v0.1.0 --name ipp_print` | https://blood-libs.github.io/ipp-print/
+- `fits-astro` (v0.1.0, Media, 3D & Graphics, MIT): native 2.33x Rust/Blood, WASM 26.3 KiB, ELF -52% | `blood pkg add github:Blood-Libs/fits-astro@v0.1.0 --name fits_astro` | https://blood-libs.github.io/fits-astro/
+- `ntlm-wire` (v0.1.0, Cryptography & Auth, MIT): native 1.55x Rust/Blood, WASM 8.1 KiB, ELF -50% | `blood pkg add github:Blood-Libs/ntlm-wire@v0.1.0 --name ntlm_wire` | https://blood-libs.github.io/ntlm-wire/
+- `apple-plist` (v0.1.0, Data & Serialization, MIT): native 2.63x Rust/Blood, WASM 29.4 KiB, ELF -51% | `blood pkg add github:Blood-Libs/apple-plist@v0.1.0 --name apple_plist` | https://blood-libs.github.io/apple-plist/
+- `hls-m3u8` (v0.1.0, Media, 3D & Graphics, MIT): native 3.83x Rust/Blood, WASM 39.2 KiB, ELF -33% | `blood pkg add github:Blood-Libs/hls-m3u8@v0.1.0 --name hls_m3u8` | https://blood-libs.github.io/hls-m3u8/
+- `fatfs-image` (v0.1.0, Systems, Binaries & Infra, MIT): native 1.28x Rust/Blood, WASM 6.7 KiB, ELF -51% | `blood pkg add github:Blood-Libs/fatfs-image@v0.1.0 --name fatfs_image` | https://blood-libs.github.io/fatfs-image/
+- `ext4-image` (v0.1.0, Systems, Binaries & Infra, MIT): native 4.72x Rust/Blood, WASM 9.4 KiB, ELF -56% | `blood pkg add github:Blood-Libs/ext4-image@v0.1.0 --name ext4_image` | https://blood-libs.github.io/ext4-image/
+- `squashfs` (v0.1.0, Systems, Binaries & Infra, MIT): native 1.52x Rust/Blood, WASM 35.9 KiB, ELF -38% | `blood pkg add github:Blood-Libs/squashfs@v0.1.0` | https://blood-libs.github.io/squashfs/
+- `vdf-keyvalues` (v0.1.0, Parsers & Compilers, MIT): native 17.69x Rust/Blood, WASM 6.7 KiB, ELF -58% | `blood pkg add github:Blood-Libs/vdf-keyvalues@v0.1.0 --name vdf_keyvalues` | https://blood-libs.github.io/vdf-keyvalues/
+- `win-evtx` (v0.1.0, Data & Serialization, MIT): native 0.54x Rust/Blood, WASM 46.0 KiB, ELF -76% | `blood pkg add github:Blood-Libs/win-evtx@v0.1.0 --name win_evtx` | https://blood-libs.github.io/win-evtx/
+- `fbx-3d` (v0.1.0, Media, 3D & Graphics, MIT): native 5.82x Rust/Blood, WASM 26.7 KiB, ELF -42% | `blood pkg add github:Blood-Libs/fbx-3d@v0.1.0 --name fbx_3d` | https://blood-libs.github.io/fbx-3d/
+- `mcap-robotics` (v0.1.0, Compression & Archives, MIT): native 0.90x Rust/Blood, WASM 9.4 KiB, ELF -61% | `blood pkg add github:Blood-Libs/mcap-robotics@v0.1.0 --name mcap_robotics` | https://blood-libs.github.io/mcap-robotics/
+- `win-lnk` (v0.1.0, Systems, Binaries & Infra, MIT): native 2.70x Rust/Blood, WASM 8.5 KiB, ELF -69% | `blood pkg add github:Blood-Libs/win-lnk@v0.1.0 --name win_lnk` | https://blood-libs.github.io/win-lnk/
+- `dash-mpd` (v0.1.0, Data & Serialization, MIT): native 7.74x Rust/Blood, WASM 54.4 KiB, ELF -83% | `blood pkg add github:Blood-Libs/dash-mpd@v0.1.0 --name dash_mpd` | https://blood-libs.github.io/dash-mpd/
+- `lzfse-lzss` (v0.1.0, Compression & Archives, MIT): native 0.98x Rust/Blood, WASM 9.3 KiB, ELF -49% | `blood pkg add github:Blood-Libs/lzfse-lzss@v0.1.0 --name lzfse_lzss` | https://blood-libs.github.io/lzfse-lzss/
+- `grib2-meteo` (v0.1.0, Geospatial & Geometry, MIT): native 1.87x Rust/Blood, WASM 10.7 KiB, ELF -49% | `blood pkg add github:Blood-Libs/grib2-meteo@v0.1.0 --name grib2_meteo` | https://blood-libs.github.io/grib2-meteo/
+- `netcdf-cdf` (v0.1.0, Parsers & Compilers, MIT): native 1.45x Rust/Blood, WASM 5.9 KiB, ELF -57% | `blood pkg add github:Blood-Libs/netcdf-cdf@v0.1.0 --name netcdf_cdf` | https://blood-libs.github.io/netcdf-cdf/
+- `iso9660` (v0.1.0, Systems, Binaries & Infra, MIT): native 1.03x Rust/Blood, WASM 5.4 KiB, ELF -51% | `blood pkg add github:Blood-Libs/iso9660@v0.1.0` | https://blood-libs.github.io/iso9660/
+- `srt-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 1.09x Rust/Blood, WASM 4.5 KiB, ELF -58% | `blood pkg add github:Blood-Libs/srt-wire@v0.1.0 --name srt_wire` | https://blood-libs.github.io/srt-wire/
+- `shell-words` (v0.1.0, Systems, Binaries & Infra, MIT): native 1.77x Rust/Blood, WASM 5.9 KiB, ELF -51% | `blood pkg add github:Blood-Libs/shell-words@v0.1.0 --name shell_words` | https://blood-libs.github.io/shell-words/
+- `spirv-wire` (v0.1.0, Parsers & Compilers, Apache-2.0): native 21.44x Rust/Blood, WASM 2.2 KiB, ELF -78% | `blood pkg add github:Blood-Libs/spirv-wire@v0.1.0 --name spirv_wire` | https://blood-libs.github.io/spirv-wire/
+- `wayland-wire` (v0.1.0, Wire & Network Protocols, MIT): native 2.19x Rust/Blood, WASM 20.1 KiB, ELF -48% | `blood pkg add github:Blood-Libs/wayland-wire@v0.1.0 --name wayland_wire` | https://blood-libs.github.io/wayland-wire/
+- `glsl-ast` (v0.1.0, Parsers & Compilers, BSD-3-Clause): native 11.79x Rust/Blood, WASM 51.1 KiB, ELF -43% | `blood pkg add github:Blood-Libs/glsl-ast@v0.1.0 --name glsl_ast` | https://blood-libs.github.io/glsl-ast/
+- `orc-columnar` (v0.1.0, Compression & Archives, Apache-2.0): native 1.46x Rust/Blood, WASM 13.5 KiB, ELF -98% | `blood pkg add github:Blood-Libs/orc-columnar@v0.1.0 --name orc_columnar` | https://blood-libs.github.io/orc-columnar/
+- `makefile-ninja` (v0.1.0, Parsers & Compilers, Apache-2.0): native 10.35x Rust/Blood, WASM 10.0 KiB, ELF -74% | `blood pkg add github:Blood-Libs/makefile-ninja@v0.1.0 --name makefile_ninja` | https://blood-libs.github.io/makefile-ninja/
+- `rdap-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 4.60x Rust/Blood, WASM 41.4 KiB, ELF -60% | `blood pkg add github:Blood-Libs/rdap-wire@v0.1.0 --name rdap_wire` | https://blood-libs.github.io/rdap-wire/
+- `vobsub-pgs` (v0.1.0, Media, 3D & Graphics, MIT): native 1.36x Rust/Blood, WASM 5.9 KiB, ELF -69% | `blood pkg add github:Blood-Libs/vobsub-pgs@v0.1.0 --name vobsub_pgs` | https://blood-libs.github.io/vobsub-pgs/
+- `cql-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 1.00x Rust/Blood, WASM 11.5 KiB, ELF -59% | `blood pkg add github:Blood-Libs/cql-wire@v0.1.0 --name cql_wire` | https://blood-libs.github.io/cql-wire/
+- `proxy-protocol` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 1.17x Rust/Blood, WASM 7.8 KiB, ELF -50% | `blood pkg add github:Blood-Libs/proxy-protocol@v0.1.0 --name proxy_protocol` | https://blood-libs.github.io/proxy-protocol/
+- `sevenz-archive` (v0.1.0, Compression & Archives, Apache-2.0): native 0.76x Rust/Blood, WASM 30.5 KiB, ELF -62% | `blood pkg add github:Blood-Libs/sevenz-archive@v0.1.0 --name sevenz_archive` | https://blood-libs.github.io/sevenz-archive/
+- `ptp-ieee1588` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 0.98x Rust/Blood, WASM 3.7 KiB, ELF -51% | `blood pkg add github:Blood-Libs/ptp-ieee1588@v0.1.0 --name ptp_ieee1588` | https://blood-libs.github.io/ptp-ieee1588/
+- `pmtiles` (v0.1.0, Geospatial & Geometry, Apache-2.0): native 1.07x Rust/Blood, WASM 4.1 KiB, ELF -51% | `blood pkg add github:Blood-Libs/pmtiles@v0.1.0` | https://blood-libs.github.io/pmtiles/
+- `osmpbf` (v0.1.0, Geospatial & Geometry, Apache-2.0): native 1.29x Rust/Blood, WASM 13.8 KiB, ELF -52% | `blood pkg add github:Blood-Libs/osmpbf@v0.1.0` | https://blood-libs.github.io/osmpbf/
+- `rtmp-wire` (v0.1.0, Media, 3D & Graphics, MIT): native 1.25x Rust/Blood, WASM 10.6 KiB, ELF -51% | `blood pkg add github:Blood-Libs/rtmp-wire@v0.1.0 --name rtmp_wire` | https://blood-libs.github.io/rtmp-wire/
+- `swf-flash` (v0.1.0, Compression & Archives, MIT): native 3.26x Rust/Blood, WASM 12.2 KiB, ELF -54% | `blood pkg add github:Blood-Libs/swf-flash@v0.1.0 --name swf_flash` | https://blood-libs.github.io/swf-flash/
+- `gpt-mbr` (v0.1.0, Text, Search & Unicode, Apache-2.0): native 11.83x Rust/Blood, WASM 9.0 KiB, ELF -48% | `blood pkg add github:Blood-Libs/gpt-mbr@v0.1.0 --name gpt_mbr` | https://blood-libs.github.io/gpt-mbr/
+- `ntp-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 0.99x Rust/Blood, WASM 2.3 KiB, ELF -52% | `blood pkg add github:Blood-Libs/ntp-wire@v0.1.0 --name ntp_wire` | https://blood-libs.github.io/ntp-wire/
+- `aseprite` (v0.1.0, Compression & Archives, MIT): native 1.48x Rust/Blood, WASM 41.4 KiB, ELF -38% | `blood pkg add github:Blood-Libs/aseprite@v0.1.0` | https://blood-libs.github.io/aseprite/
+- `matlab-mat` (v0.1.0, Math, DSP & Stats, MIT): native 2.21x Rust/Blood, WASM 6.4 KiB, ELF -56% | `blood pkg add github:Blood-Libs/matlab-mat@v0.1.0 --name matlab_mat` | https://blood-libs.github.io/matlab-mat/
+- `soundfont-sf2` (v0.1.0, Media, 3D & Graphics, MIT): native 1.27x Rust/Blood, WASM 6.8 KiB, ELF -51% | `blood pkg add github:Blood-Libs/soundfont-sf2@v0.1.0 --name soundfont_sf2` | https://blood-libs.github.io/soundfont-sf2/
+- `beancount` (v0.1.0, Parsers & Compilers, MIT): native 5.92x Rust/Blood, WASM 18.8 KiB, ELF -52% | `blood pkg add github:Blood-Libs/beancount@v0.1.0` | https://blood-libs.github.io/beancount/
+- `android-dex` (v0.1.0, Systems, Binaries & Infra, MIT): native 2.52x Rust/Blood, WASM 7.0 KiB, ELF -55% | `blood pkg add github:Blood-Libs/android-dex@v0.1.0 --name android_dex` | https://blood-libs.github.io/android-dex/
+- `xdr-rpc` (v0.1.0, Parsers & Compilers, Apache-2.0): native 3.26x Rust/Blood, WASM 8.3 KiB, ELF -70% | `blood pkg add github:Blood-Libs/xdr-rpc@v0.1.0 --name xdr_rpc` | https://blood-libs.github.io/xdr-rpc/
+- `kerberos-wire` (v0.1.0, Cryptography & Auth, Apache-2.0): native 4.14x Rust/Blood, WASM 12.6 KiB, ELF -56% | `blood pkg add github:Blood-Libs/kerberos-wire@v0.1.0 --name kerberos_wire` | https://blood-libs.github.io/kerberos-wire/
+- `editorconfig` (v0.1.0, Parsers & Compilers, Apache-2.0): native 43.94x Rust/Blood, WASM 11.0 KiB, ELF -54% | `blood pkg add github:Blood-Libs/editorconfig@v0.1.0` | https://blood-libs.github.io/editorconfig/
+- `erlang-etf` (v0.1.0, Data & Serialization, MIT): native 6.97x Rust/Blood, WASM 25.2 KiB, ELF -54% | `blood pkg add github:Blood-Libs/erlang-etf@v0.1.0 --name erlang_etf` | https://blood-libs.github.io/erlang-etf/
+- `mobi-ebook` (v0.1.0, Systems, Binaries & Infra, MIT): native 1.44x Rust/Blood, WASM 11.9 KiB, ELF -55% | `blood pkg add github:Blood-Libs/mobi-ebook@v0.1.0 --name mobi_ebook` | https://blood-libs.github.io/mobi-ebook/
+- `ntfs-image` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 1.09x Rust/Blood, WASM 9.5 KiB, ELF -57% | `blood pkg add github:Blood-Libs/ntfs-image@v0.1.0 --name ntfs_image` | https://blood-libs.github.io/ntfs-image/
+- `rtf-doc` (v0.1.0, Parsers & Compilers, MIT): native 2.48x Rust/Blood, WASM 14.0 KiB, ELF -49% | `blood pkg add github:Blood-Libs/rtf-doc@v0.1.0 --name rtf_doc` | https://blood-libs.github.io/rtf-doc/
+- `ssh-config` (v0.1.0, Parsers & Compilers, MIT): native 11.79x Rust/Blood, WASM 32.9 KiB, ELF -53% | `blood pkg add github:Blood-Libs/ssh-config@v0.1.0 --name ssh_config` | https://blood-libs.github.io/ssh-config/
+- `lha-archive` (v0.1.0, Compression & Archives, Apache-2.0): native 2.33x Rust/Blood, WASM 12.5 KiB, ELF -43% | `blood pkg add github:Blood-Libs/lha-archive@v0.1.0 --name lha_archive` | https://blood-libs.github.io/lha-archive/
+- `mp3-audio` (v0.1.0, Media, 3D & Graphics, MIT): native 1.59x Rust/Blood, WASM 22.9 KiB, ELF -35% | `blood pkg add github:Blood-Libs/mp3-audio@v0.1.0 --name mp3_audio` | https://blood-libs.github.io/mp3-audio/
+- `3mf-cad` (v0.1.0, Media, 3D & Graphics, Apache-2.0): native 5.77x Rust/Blood, WASM 82.4 KiB, ELF -54% | `blood pkg add github:Blood-Libs/3mf-cad@v0.1.0 --name threemf_cad` | https://blood-libs.github.io/3mf-cad/
+- `bvh-mocap` (v0.1.0, Media, 3D & Graphics, MIT): native 2.42x Rust/Blood, WASM 5.8 KiB, ELF -56% | `blood pkg add github:Blood-Libs/bvh-mocap@v0.1.0 --name bvh_mocap` | https://blood-libs.github.io/bvh-mocap/
+- `diameter-wire` (v0.1.0, Wire & Network Protocols, MIT): native 4.30x Rust/Blood, WASM 6.4 KiB, ELF -73% | `blood pkg add github:Blood-Libs/diameter-wire@v0.1.0 --name diameter_wire` | https://blood-libs.github.io/diameter-wire/
+- `vpk-wad` (v0.1.0, Compression & Archives, MIT): native 0.99x Rust/Blood, WASM 28.5 KiB, ELF -52% | `blood pkg add github:Blood-Libs/vpk-wad@v0.1.0 --name vpk_wad` | https://blood-libs.github.io/vpk-wad/
+- `java-properties` (v0.1.0, Data & Serialization, MIT): native 21.30x Rust/Blood, WASM 6.5 KiB, ELF -91% | `blood pkg add github:Blood-Libs/java-properties@v0.1.0 --name java_properties` | https://blood-libs.github.io/java-properties/
+- `gettext-po-mo` (v0.1.0, Parsers & Compilers, MIT): native 6.59x Rust/Blood, WASM 11.1 KiB, ELF -55% | `blood pkg add github:Blood-Libs/gettext-po-mo@v0.1.0 --name gettext_po_mo` | https://blood-libs.github.io/gettext-po-mo/
+- `cyclonedx-sbom` (v0.1.0, Data & Serialization, Apache-2.0): native 3.03x Rust/Blood, WASM 37.9 KiB, ELF -92% | `blood pkg add github:Blood-Libs/cyclonedx-sbom@v0.1.0 --name cyclonedx_sbom` | https://blood-libs.github.io/cyclonedx-sbom/
+- `sarif-report` (v0.1.0, Parsers & Compilers, MIT): native 3.56x Rust/Blood, WASM 36.4 KiB, ELF -72% | `blood pkg add github:Blood-Libs/sarif-report@v0.1.0 --name sarif_report` | https://blood-libs.github.io/sarif-report/
+- `msi-installer` (v0.1.0, Text, Search & Unicode, MIT): native 1.57x Rust/Blood, WASM 16.5 KiB, ELF -71% | `blood pkg add github:Blood-Libs/msi-installer@v0.1.0 --name msi_installer` | https://blood-libs.github.io/msi-installer/
+- `docx-ooxml` (v0.1.0, Data & Serialization, MIT): native 5.02x Rust/Blood, WASM 72.6 KiB, ELF -72% | `blood pkg add github:Blood-Libs/docx-ooxml@v0.1.0 --name docx_ooxml` | https://blood-libs.github.io/docx-ooxml/
+- `git-conventional` (v0.1.0, Parsers & Compilers, Apache-2.0): native 2.25x Rust/Blood, WASM 5.7 KiB, ELF -49% | `blood pkg add github:Blood-Libs/git-conventional@v0.1.0 --name git_conventional` | https://blood-libs.github.io/git-conventional/
+- `har-archive` (v0.1.0, Web, HTTP & Email, MIT): native 4.15x Rust/Blood, WASM 36.7 KiB, ELF -60% | `blood pkg add github:Blood-Libs/har-archive@v0.1.0 --name har_archive` | https://blood-libs.github.io/har-archive/
+- `fstab-table` (v0.1.0, Systems, Binaries & Infra, MIT): native 6.89x Rust/Blood, WASM 8.7 KiB, ELF -50% | `blood pkg add github:Blood-Libs/fstab-table@v0.1.0 --name fstab_table` | https://blood-libs.github.io/fstab-table/
+- `codeowners` (v0.1.0, Parsers & Compilers, MIT): native 20.86x Rust/Blood, WASM 6.6 KiB, ELF -83% | `blood pkg add github:Blood-Libs/codeowners@v0.1.0` | https://blood-libs.github.io/codeowners/
+- `ods-spreadsheet` (v0.1.0, Data & Serialization, Apache-2.0): native 2.73x Rust/Blood, WASM 84.4 KiB, ELF -71% | `blood pkg add github:Blood-Libs/ods-spreadsheet@v0.1.0 --name ods_spreadsheet` | https://blood-libs.github.io/ods-spreadsheet/
+- `opml-outline` (v0.1.0, Web, HTTP & Email, Apache-2.0): native 2.93x Rust/Blood, WASM 15.0 KiB, ELF -50% | `blood pkg add github:Blood-Libs/opml-outline@v0.1.0 --name opml_outline` | https://blood-libs.github.io/opml-outline/
+- `nifti-neuro` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 3.29x Rust/Blood, WASM 3.7 KiB, ELF -52% | `blood pkg add github:Blood-Libs/nifti-neuro@v0.1.0 --name nifti_neuro` | https://blood-libs.github.io/nifti-neuro/
+- `bacnet-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 1.72x Rust/Blood, WASM 8.1 KiB, ELF -53% | `blood pkg add github:Blood-Libs/bacnet-wire@v0.1.0 --name bacnet_wire` | https://blood-libs.github.io/bacnet-wire/
+- `android-abxml` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 1.76x Rust/Blood, WASM 35.5 KiB, ELF -70% | `blood pkg add github:Blood-Libs/android-abxml@v0.1.0 --name android_abxml` | https://blood-libs.github.io/android-abxml/
+- `sgf-go` (v0.1.0, Parsers & Compilers, MIT): native 9.91x Rust/Blood, WASM 29.1 KiB, ELF -48% | `blood pkg add github:Blood-Libs/sgf-go@v0.1.0 --name sgf_go` | https://blood-libs.github.io/sgf-go/
+- `fastcgi-wire` (v0.1.0, Wire & Network Protocols, MIT): native 1.31x Rust/Blood, WASM 2.4 KiB, ELF -51% | `blood pkg add github:Blood-Libs/fastcgi-wire@v0.1.0 --name fastcgi_wire` | https://blood-libs.github.io/fastcgi-wire/
+- `nginx-config` (v0.1.0, Parsers & Compilers, Apache-2.0): native 17.61x Rust/Blood, WASM 8.0 KiB, ELF -77% | `blood pkg add github:Blood-Libs/nginx-config@v0.1.0 --name nginx_config` | https://blood-libs.github.io/nginx-config/
+- `magic-infer` (v0.1.0, Web, HTTP & Email, MIT): native 3.00x Rust/Blood, WASM 11.9 KiB, ELF -47% | `blood pkg add github:Blood-Libs/magic-infer@v0.1.0 --name magic_infer` | https://blood-libs.github.io/magic-infer/
+- `resolv-conf` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 2.53x Rust/Blood, WASM 10.3 KiB, ELF -49% | `blood pkg add github:Blood-Libs/resolv-conf@v0.1.0 --name resolv_conf` | https://blood-libs.github.io/resolv-conf/
+- `cobs-framing` (v0.1.0, Compression & Archives, Apache-2.0): native 1.29x Rust/Blood, WASM 3.7 KiB, ELF -50% | `blood pkg add github:Blood-Libs/cobs-framing@v0.1.0 --name cobs_framing` | https://blood-libs.github.io/cobs-framing/
+- `public-suffix` (v0.1.0, Web, HTTP & Email, Apache-2.0): native 1.71x Rust/Blood, WASM 6.2 KiB, ELF -52% | `blood pkg add github:Blood-Libs/public-suffix@v0.1.0 --name public_suffix` | https://blood-libs.github.io/public-suffix/
+- `oci-spec` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 1.20x Rust/Blood, WASM 22.9 KiB, ELF -88% | `blood pkg add github:Blood-Libs/oci-spec@v0.1.0 --name oci_spec` | https://blood-libs.github.io/oci-spec/
+- `git-mailmap` (v0.1.0, Web, HTTP & Email, Apache-2.0): native 1.89x Rust/Blood, WASM 8.5 KiB, ELF -61% | `blood pkg add github:Blood-Libs/git-mailmap@v0.1.0 --name git_mailmap` | https://blood-libs.github.io/git-mailmap/
+- `proguard-map` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 2.96x Rust/Blood, WASM 36.1 KiB, ELF -20% | `blood pkg add github:Blood-Libs/proguard-map@v0.1.0 --name proguard_map` | https://blood-libs.github.io/proguard-map/
+- `grok-patterns` (v0.1.0, Parsers & Compilers, Apache-2.0): native 0.50x Rust/Blood, WASM 159.5 KiB, ELF -56% | `blood pkg add github:Blood-Libs/grok-patterns@v0.1.0 --name grok_patterns` | https://blood-libs.github.io/grok-patterns/
+- `devicetree-fdt` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 1.30x Rust/Blood, WASM 13.8 KiB, ELF -48% | `blood pkg add github:Blood-Libs/devicetree-fdt@v0.1.0 --name devicetree_fdt` | https://blood-libs.github.io/devicetree-fdt/
+- `smbios-dmi` (v0.1.0, Systems, Binaries & Infra, MIT): native 4.16x Rust/Blood, WASM 5.7 KiB, ELF -41% | `blood pkg add github:Blood-Libs/smbios-dmi@v0.1.0 --name smbios_dmi` | https://blood-libs.github.io/smbios-dmi/
+- `netrc-auth` (v0.1.0, Data & Serialization, Apache-2.0): native 5.67x Rust/Blood, WASM 7.8 KiB, ELF -50% | `blood pkg add github:Blood-Libs/netrc-auth@v0.1.0 --name netrc_auth` | https://blood-libs.github.io/netrc-auth/
+- `mavlink-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 1.43x Rust/Blood, WASM 5.3 KiB, ELF -60% | `blood pkg add github:Blood-Libs/mavlink-wire@v0.1.0 --name mavlink_wire` | https://blood-libs.github.io/mavlink-wire/
+- `logfmt-kv` (v0.1.0, Parsers & Compilers, MIT): native 4.82x Rust/Blood, WASM 7.1 KiB, ELF -49% | `blood pkg add github:Blood-Libs/logfmt-kv@v0.1.0 --name logfmt_kv` | https://blood-libs.github.io/logfmt-kv/
+- `deb822-dpkg` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 6.88x Rust/Blood, WASM 9.0 KiB, ELF -90% | `blood pkg add github:Blood-Libs/deb822-dpkg@v0.1.0 --name deb822_dpkg` | https://blood-libs.github.io/deb822-dpkg/
+- `ublox-ubx` (v0.1.0, Wire & Network Protocols, MIT): native 1.28x Rust/Blood, WASM 5.9 KiB, ELF -55% | `blood pkg add github:Blood-Libs/ublox-ubx@v0.1.0 --name ublox_ubx` | https://blood-libs.github.io/ublox-ubx/
+- `edid-display` (v0.1.0, Media, 3D & Graphics, MIT): native 2.44x Rust/Blood, WASM 3.6 KiB, ELF -53% | `blood pkg add github:Blood-Libs/edid-display@v0.1.0 --name edid_display` | https://blood-libs.github.io/edid-display/
+- `someip-wire` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 1.09x Rust/Blood, WASM 5.0 KiB, ELF -51% | `blood pkg add github:Blood-Libs/someip-wire@v0.1.0 --name someip_wire` | https://blood-libs.github.io/someip-wire/
+- `fb2-ebook` (v0.1.0, Systems, Binaries & Infra, MIT): native 5.08x Rust/Blood, WASM 22.4 KiB, ELF -74% | `blood pkg add github:Blood-Libs/fb2-ebook@v0.1.0 --name fb2_ebook` | https://blood-libs.github.io/fb2-ebook/
+- `alpm-pkg` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 25.57x Rust/Blood, WASM 12.8 KiB, ELF -86% | `blood pkg add github:Blood-Libs/alpm-pkg@v0.1.0 --name alpm_pkg` | https://blood-libs.github.io/alpm-pkg/
+- `mt940-swift` (v0.1.0, Wire & Network Protocols, MIT): native 23.00x Rust/Blood, WASM 12.5 KiB, ELF -65% | `blood pkg add github:Blood-Libs/mt940-swift@v0.1.0 --name mt940_swift` | https://blood-libs.github.io/mt940-swift/
+- `musicxml` (v0.1.0, Media, 3D & Graphics, MIT): native 5.23x Rust/Blood, WASM 24.2 KiB, ELF -89% | `blood pkg add github:Blood-Libs/musicxml@v0.1.0` | https://blood-libs.github.io/musicxml/
+- `ipnet-cidr` (v0.1.0, Wire & Network Protocols, Apache-2.0): native 1.78x Rust/Blood, WASM 16.2 KiB, ELF -37% | `blood pkg add github:Blood-Libs/ipnet-cidr@v0.1.0 --name ipnet_cidr` | https://blood-libs.github.io/ipnet-cidr/
+- `humantime` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 2.79x Rust/Blood, WASM 6.7 KiB, ELF -51% | `blood pkg add github:Blood-Libs/humantime@v0.1.0` | https://blood-libs.github.io/humantime/
+- `borsh-codec` (v0.1.0, Data & Serialization, Apache-2.0): native 1.55x Rust/Blood, WASM 6.6 KiB, ELF -52% | `blood pkg add github:Blood-Libs/borsh-codec@v0.1.0 --name borsh_codec` | https://blood-libs.github.io/borsh-codec/
+- `http-range` (v0.1.0, Web, HTTP & Email, MIT): native 1.89x Rust/Blood, WASM 6.0 KiB, ELF -51% | `blood pkg add github:Blood-Libs/http-range@v0.1.0 --name http_range` | https://blood-libs.github.io/http-range/
+- `bytesize` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 3.74x Rust/Blood, WASM 4.0 KiB, ELF -55% | `blood pkg add github:Blood-Libs/bytesize@v0.1.0` | https://blood-libs.github.io/bytesize/
+- `scale-codec` (v0.1.0, Data & Serialization, Apache-2.0): native 1.59x Rust/Blood, WASM 8.4 KiB, ELF -50% | `blood pkg add github:Blood-Libs/scale-codec@v0.1.0 --name scale_codec` | https://blood-libs.github.io/scale-codec/
+- `eth-rlp` (v0.1.0, Data & Serialization, Apache-2.0): native 0.97x Rust/Blood, WASM 7.0 KiB, ELF -38% | `blood pkg add github:Blood-Libs/eth-rlp@v0.1.0 --name eth_rlp` | https://blood-libs.github.io/eth-rlp/
+- `bip39-mnemonic` (v0.1.0, Cryptography & Auth, Apache-2.0): native 1.66x Rust/Blood, WASM 20.0 KiB, ELF -54% | `blood pkg add github:Blood-Libs/bip39-mnemonic@v0.1.0 --name bip39_mnemonic` | https://blood-libs.github.io/bip39-mnemonic/
+- `woothee-ua` (v0.1.0, Web, HTTP & Email, Apache-2.0): native 5.41x Rust/Blood, WASM 20.3 KiB, ELF -89% | `blood pkg add github:Blood-Libs/woothee-ua@v0.1.0 --name woothee_ua` | https://blood-libs.github.io/woothee-ua/
+- `http-cache-policy` (v0.1.0, Web, HTTP & Email, BSD-2-Clause): native 5.84x Rust/Blood, WASM 19.1 KiB, ELF -47% | `blood pkg add github:Blood-Libs/http-cache-policy@v0.1.0 --name http_cache_policy` | https://blood-libs.github.io/http-cache-policy/
+- `heck-case` (v0.1.0, Text, Search & Unicode, MIT): native 3.31x Rust/Blood, WASM 9.9 KiB, ELF -46% | `blood pkg add github:Blood-Libs/heck-case@v0.1.0 --name heck_case` | https://blood-libs.github.io/heck-case/
+- `email-address` (v0.1.0, Web, HTTP & Email, MIT): native 3.10x Rust/Blood, WASM 6.7 KiB, ELF -50% | `blood pkg add github:Blood-Libs/email-address@v0.1.0 --name email_address` | https://blood-libs.github.io/email-address/
+- `data-url` (v0.1.0, Web, HTTP & Email, MIT): native 2.15x Rust/Blood, WASM 10.0 KiB, ELF -46% | `blood pkg add github:Blood-Libs/data-url@v0.1.0 --name data_url` | https://blood-libs.github.io/data-url/
+- `deunicode` (v0.1.0, Text, Search & Unicode, BSD-3-Clause): native 1.79x Rust/Blood, WASM 165.8 KiB, ELF -38% | `blood pkg add github:Blood-Libs/deunicode@v0.1.0` | https://blood-libs.github.io/deunicode/
+- `snowball-stemmer` (v0.1.0, Text, Search & Unicode, MIT): native 0.95x Rust/Blood, WASM 17.4 KiB, ELF -46% | `blood pkg add github:Blood-Libs/snowball-stemmer@v0.1.0 --name snowball_stemmer` | https://blood-libs.github.io/snowball-stemmer/
+- `cvss-score` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 10.25x Rust/Blood, WASM 13.8 KiB, ELF -53% | `blood pkg add github:Blood-Libs/cvss-score@v0.1.0 --name cvss_score` | https://blood-libs.github.io/cvss-score/
+- `whatlang` (v0.1.0, Text, Search & Unicode, MIT): native 6.60x Rust/Blood, WASM 62.5 KiB, ELF -52% | `blood pkg add github:Blood-Libs/whatlang@v0.1.0` | https://blood-libs.github.io/whatlang/
+- `ssri-integrity` (v0.1.0, Systems, Binaries & Infra, Apache-2.0): native 1.28x Rust/Blood, WASM 24.6 KiB, ELF -30% | `blood pkg add github:Blood-Libs/ssri-integrity@v0.1.0 --name ssri_integrity` | https://blood-libs.github.io/ssri-integrity/
+- `eui48-mac` (v0.1.0, Wire & Network Protocols, MIT): native 369.28x Rust/Blood, WASM 3.7 KiB, ELF -91% | `blood pkg add github:Blood-Libs/eui48-mac@v0.1.0 --name eui48_mac` | https://blood-libs.github.io/eui48-mac/
+- `osc-wire` (v0.1.0, Wire & Network Protocols, MIT): native 3.38x Rust/Blood, WASM 8.9 KiB, ELF -50% | `blood pkg add github:Blood-Libs/osc-wire@v0.1.0 --name osc_wire` | https://blood-libs.github.io/osc-wire/
+- `sqids` (v0.1.0, Math, DSP & Stats, MIT): native 3.56x Rust/Blood, WASM 9.0 KiB, ELF -57% | `blood pkg add github:Blood-Libs/sqids@v0.1.0` | https://blood-libs.github.io/sqids/
+- `eth-ssz` (v0.1.0, Data & Serialization, Apache-2.0): native 5.22x Rust/Blood, WASM 10.8 KiB, ELF -47% | `blood pkg add github:Blood-Libs/eth-ssz@v0.1.0 --name eth_ssz` | https://blood-libs.github.io/eth-ssz/
+- `garmin-fit` (v0.1.0, Systems, Binaries & Infra, MIT): native 12.83x Rust/Blood, WASM 9.6 KiB, ELF -91% | `blood pkg add github:Blood-Libs/garmin-fit@v0.1.0 --name garmin_fit` | https://blood-libs.github.io/garmin-fit/
+- `zxcvbn` (v0.1.0, Cryptography & Auth, MIT): native 5.24x Rust/Blood, WASM 552.9 KiB, ELF -60% | `blood pkg add github:Blood-Libs/zxcvbn@v0.1.0` | https://blood-libs.github.io/zxcvbn/
+- `eth-abi` (v0.1.0, Data & Serialization, Apache-2.0): native 2.27x Rust/Blood, WASM 14.7 KiB, ELF -44% | `blood pkg add github:Blood-Libs/eth-abi@v0.1.0 --name eth_abi` | https://blood-libs.github.io/eth-abi/
+- `content-disposition` (v0.1.0, Web, HTTP & Email, MIT): native 3.21x Rust/Blood, WASM 10.0 KiB, ELF -70% | `blood pkg add github:Blood-Libs/content-disposition@v0.1.0 --name content_disposition` | https://blood-libs.github.io/content-disposition/
+- `bip32-hd` (v0.1.0, Cryptography & Auth, Apache-2.0): native 3.64x Rust/Blood, WASM 49.7 KiB, ELF -39% | `blood pkg add github:Blood-Libs/bip32-hd@v0.1.0 --name bip32_hd` | https://blood-libs.github.io/bip32-hd/
+- `git-url-parse` (v0.1.0, Parsers & Compilers, MIT): native 11.71x Rust/Blood, WASM 6.1 KiB, ELF -71% | `blood pkg add github:Blood-Libs/git-url-parse@v0.1.0 --name git_url_parse` | https://blood-libs.github.io/git-url-parse/
+- `cookie` (v0.1.0, Web, HTTP & Email, MIT): native 2.18x Rust/Blood, WASM 27.1 KiB, ELF -46% | `blood pkg add github:Blood-Libs/cookie@v0.1.0` | https://blood-libs.github.io/cookie/
+- `mediatype` (v0.1.0, Web, HTTP & Email, MIT): native 2.40x Rust/Blood, WASM 7.4 KiB, ELF -45% | `blood pkg add github:Blood-Libs/mediatype@v0.1.0` | https://blood-libs.github.io/mediatype/
+- `pem-rfc7468` (v0.1.0, Cryptography & Auth, MIT): native 3.03x Rust/Blood, WASM 10.1 KiB, ELF -48% | `blood pkg add github:Blood-Libs/pem-rfc7468@v0.1.0 --name pem_rfc7468` | https://blood-libs.github.io/pem-rfc7468/
+- `asn1-der` (v0.1.0, Cryptography & Auth, Apache-2.0): native 1.65x Rust/Blood, WASM 18.4 KiB, ELF -52% | `blood pkg add github:Blood-Libs/asn1-der@v0.1.0 --name asn1_der` | https://blood-libs.github.io/asn1-der/
+- `strsim` (v0.1.0, Text, Search & Unicode, MIT): native 3.33x Rust/Blood, WASM 22.7 KiB, ELF -34% | `blood pkg add github:Blood-Libs/strsim@v0.1.0` | https://blood-libs.github.io/strsim/
+- `glob-match` (v0.1.0, Parsers & Compilers, MIT): native 2.04x Rust/Blood, WASM 7.8 KiB, ELF -43% | `blood pkg add github:Blood-Libs/glob-match@v0.1.0 --name glob_match` | https://blood-libs.github.io/glob-match/
+- `unicode-bidi` (v0.1.0, Text, Search & Unicode, Apache-2.0): native 2.52x Rust/Blood, WASM 15.7 KiB, ELF -42% | `blood pkg add github:Blood-Libs/unicode-bidi@v0.1.0 --name unicode_bidi` | https://blood-libs.github.io/unicode-bidi/
+- `aho-corasick` (v0.1.0, Text, Search & Unicode, MIT): native 1.35x Rust/Blood, WASM 21.6 KiB, ELF -63% | `blood pkg add github:Blood-Libs/aho-corasick@v0.1.0 --name aho_corasick` | https://blood-libs.github.io/aho-corasick/
+- `x509-parser` (v0.1.0, Cryptography & Auth, MIT): native 1.89x Rust/Blood, WASM 15.4 KiB, ELF -59% | `blood pkg add github:Blood-Libs/x509-parser@v0.1.0 --name x509_parser` | https://blood-libs.github.io/x509-parser/
+- `cid-multihash` (v0.1.0, Math, DSP & Stats, MIT): native 1.75x Rust/Blood, WASM 16.0 KiB, ELF -50% | `blood pkg add github:Blood-Libs/cid-multihash@v0.1.0 --name cid_multihash` | https://blood-libs.github.io/cid-multihash/
+- `crc-catalog` (v0.1.0, Math, DSP & Stats, MIT): native 7.76x Rust/Blood, WASM 173.6 KiB, ELF +28% | `blood pkg add github:Blood-Libs/crc-catalog@v0.1.0 --name crc_catalog` | https://blood-libs.github.io/crc-catalog/
+- `data-encoding` (v0.1.0, Math, DSP & Stats, MIT): native 1.24x Rust/Blood, WASM 18.4 KiB, ELF -46% | `blood pkg add github:Blood-Libs/data-encoding@v0.1.0 --name data_encoding` | https://blood-libs.github.io/data-encoding/
+- `weezl-lzw` (v0.1.0, Compression & Archives, MIT): native 1.52x Rust/Blood, WASM 8.5 KiB, ELF -43% | `blood pkg add github:Blood-Libs/weezl-lzw@v0.1.0 --name weezl_lzw` | https://blood-libs.github.io/weezl-lzw/
+- `scrypt` (v0.1.0, Cryptography & Auth, Apache-2.0): native 1.02x Rust/Blood, WASM 9.6 KiB, ELF -41% | `blood pkg add github:Blood-Libs/scrypt@v0.1.0` | https://blood-libs.github.io/scrypt/
+- `bcrypt` (v0.1.0, Cryptography & Auth, MIT): native 1.18x Rust/Blood, WASM 9.3 KiB, ELF -49% | `blood pkg add github:Blood-Libs/bcrypt@v0.1.0` | https://blood-libs.github.io/bcrypt/
+- `shellexpand` (v0.1.0, Systems, Binaries & Infra, MIT): native 1.51x Rust/Blood, WASM 8.5 KiB, ELF -49% | `blood pkg add github:Blood-Libs/shellexpand@v0.1.0` | https://blood-libs.github.io/shellexpand/
+- `mime-guess` (v0.1.0, Web, HTTP & Email, MIT): native 2.32x Rust/Blood, WASM 33.6 KiB, ELF -61% | `blood pkg add github:Blood-Libs/mime-guess@v0.1.0 --name mime_guess` | https://blood-libs.github.io/mime-guess/
+- `urlpattern` (v0.1.0, Parsers & Compilers, MIT): native 12.47x Rust/Blood, WASM 56.1 KiB, ELF -84% | `blood pkg add github:Blood-Libs/urlpattern@v0.1.0` | https://blood-libs.github.io/urlpattern/
+- `ryu` (v0.1.0, Math, DSP & Stats, Apache-2.0): native 1.05x Rust/Blood, WASM 16.0 KiB, ELF -48% | `blood pkg add github:Blood-Libs/ryu@v0.1.0` | https://blood-libs.github.io/ryu/
+- `fast-float` (v0.1.0, Math, DSP & Stats, MIT): native 0.99x Rust/Blood, WASM 17.0 KiB, ELF -49% | `blood pkg add github:Blood-Libs/fast-float@v0.1.0 --name fast_float` | https://blood-libs.github.io/fast-float/
+- `num-bigint` (v0.1.0, Math, DSP & Stats, MIT): native 1.39x Rust/Blood, WASM 30.0 KiB, ELF -45% | `blood pkg add github:Blood-Libs/num-bigint@v0.1.0 --name num_bigint` | https://blood-libs.github.io/num-bigint/
+- `form-urlencoded` (v0.1.0, Web, HTTP & Email, MIT): native 1.90x Rust/Blood, WASM 8.9 KiB, ELF -47% | `blood pkg add github:Blood-Libs/form-urlencoded@v0.1.0 --name form_urlencoded` | https://blood-libs.github.io/form-urlencoded/
+- `xxhash` (v0.1.0, Math, DSP & Stats, MIT): native 0.94x Rust/Blood, WASM 9.1 KiB, ELF -46% | `blood pkg add github:Blood-Libs/xxhash@v0.1.0` | https://blood-libs.github.io/xxhash/
+- `html-escape` (v0.1.0, Web, HTTP & Email, MIT): native 1.33x Rust/Blood, WASM 37.1 KiB, ELF -57% | `blood pkg add github:Blood-Libs/html-escape@v0.1.0 --name html_escape` | https://blood-libs.github.io/html-escape/
+- `node-semver` (v0.1.0, Parsers & Compilers, Apache-2.0): native 1.57x Rust/Blood, WASM 24.4 KiB, ELF -42% | `blood pkg add github:Blood-Libs/node-semver@v0.1.0 --name node_semver` | https://blood-libs.github.io/node-semver/
+- `serde-qs` (v0.1.0, Parsers & Compilers, MIT): native 1.56x Rust/Blood, WASM 27.7 KiB, ELF -56% | `blood pkg add github:Blood-Libs/serde-qs@v0.1.0 --name serde_qs` | https://blood-libs.github.io/serde-qs/
+- `pkcs8-spki` (v0.1.0, Cryptography & Auth, Apache-2.0): native 2.15x Rust/Blood, WASM 15.7 KiB, ELF -52% | `blood pkg add github:Blood-Libs/pkcs8-spki@v0.1.0 --name pkcs8_spki` | https://blood-libs.github.io/pkcs8-spki/
+- `mustache` (v0.1.0, Parsers & Compilers, MIT): native 2.29x Rust/Blood, WASM 63.7 KiB, ELF -25% | `blood pkg add github:Blood-Libs/mustache@v0.1.0` | https://blood-libs.github.io/mustache/
+- `miniz-oxide` (v0.1.0, Compression & Archives, MIT): native 1.03x Rust/Blood, WASM 15.6 KiB, ELF -39% | `blood pkg add github:Blood-Libs/miniz-oxide@v0.1.0 --name miniz_oxide` | https://blood-libs.github.io/miniz-oxide/
+- `dotenvy` (v0.1.0, Data & Serialization, MIT): native 4.88x Rust/Blood, WASM 16.0 KiB, ELF -45% | `blood pkg add github:Blood-Libs/dotenvy@v0.1.0` | https://blood-libs.github.io/dotenvy/
+- `aws-sigv4` (v0.1.0, Cryptography & Auth, Apache-2.0): native 1.74x Rust/Blood, WASM 26.4 KiB, ELF -49% | `blood pkg add github:Blood-Libs/aws-sigv4@v0.1.0 --name aws_sigv4` | https://blood-libs.github.io/aws-sigv4/
+- `json-patch` (v0.1.0, Data & Serialization, MIT): native 1.57x Rust/Blood, WASM 59.8 KiB, ELF -33% | `blood pkg add github:Blood-Libs/json-patch@v0.1.0 --name json_patch` | https://blood-libs.github.io/json-patch/
+- `chacha20poly1305` (v0.1.0, Cryptography & Auth, MIT): native 0.95x Rust/Blood, WASM 6.2 KiB, ELF -52% | `blood pkg add github:Blood-Libs/chacha20poly1305@v0.1.0` | https://blood-libs.github.io/chacha20poly1305/
+- `typed-path` (v0.1.0, Systems, Binaries & Infra, MIT): native 2.09x Rust/Blood, WASM 14.4 KiB, ELF -40% | `blood pkg add github:Blood-Libs/typed-path@v0.1.0 --name typed_path` | https://blood-libs.github.io/typed-path/
+- `kurbo` (v0.1.0, Geospatial & Geometry, MIT): native 0.88x Rust/Blood, WASM 45.0 KiB, ELF -41% | `blood pkg add github:Blood-Libs/kurbo@v0.1.0` | https://blood-libs.github.io/kurbo/
+- `statrs` (v0.1.0, Math, DSP & Stats, MIT): native 1.01x Rust/Blood, WASM 22.5 KiB, ELF -42% | `blood pkg add github:Blood-Libs/statrs@v0.1.0` | https://blood-libs.github.io/statrs/
+- `rustfft` (v0.1.0, Math, DSP & Stats, MIT): native 0.45x Rust/Blood, WASM 35.1 KiB, ELF -76% | `blood pkg add github:Blood-Libs/rustfft@v0.1.0` | https://blood-libs.github.io/rustfft/
+- `multiaddr` (v0.1.0, Wire & Network Protocols, MIT): native 2.64x Rust/Blood, WASM 27.9 KiB, ELF -44% | `blood pkg add github:Blood-Libs/multiaddr@v0.1.0` | https://blood-libs.github.io/multiaddr/
+- `memchr` (v0.1.0, Text, Search & Unicode, MIT): native 1.81x Rust/Blood, WASM 11.4 KiB, ELF -46% | `blood pkg add github:Blood-Libs/memchr@v0.1.0` | https://blood-libs.github.io/memchr/
+- `sha3` (v0.1.0, Cryptography & Auth, MIT): native 1.06x Rust/Blood, WASM 4.5 KiB, ELF -51% | `blood pkg add github:Blood-Libs/sha3@v0.1.0` | https://blood-libs.github.io/sha3/
+- `blake2` (v0.1.0, Cryptography & Auth, MIT): native 0.49x Rust/Blood, WASM 7.8 KiB, ELF -42% | `blood pkg add github:Blood-Libs/blake2@v0.1.0` | https://blood-libs.github.io/blake2/
+- `aes-gcm-siv` (v0.1.0, Cryptography & Auth, MIT): native 0.21x Rust/Blood, WASM 9.6 KiB, ELF -53% | `blood pkg add github:Blood-Libs/aes-gcm-siv@v0.1.0 --name aes_gcm_siv` | https://blood-libs.github.io/aes-gcm-siv/
+- `spade` (v0.1.0, Geospatial & Geometry, MIT): native 0.45x Rust/Blood, WASM 20.5 KiB, ELF -55% | `blood pkg add github:Blood-Libs/spade@v0.1.0` | https://blood-libs.github.io/spade/
+- `ammonia` (v0.1.0, Parsers & Compilers, MIT): native 3.09x Rust/Blood, WASM 77.6 KiB, ELF -70% | `blood pkg add github:Blood-Libs/ammonia@v0.1.0` | https://blood-libs.github.io/ammonia/
+- `phonenumber` (v0.1.0, Web, HTTP & Email, Apache-2.0): native 1725.59x Rust/Blood, WASM 71.8 KiB, ELF -90% | `blood pkg add github:Blood-Libs/phonenumber@v0.1.0` | https://blood-libs.github.io/phonenumber/
+- `linkify` (v0.1.0, Web, HTTP & Email, MIT): native 1.61x Rust/Blood, WASM 7.9 KiB, ELF -50% | `blood pkg add github:Blood-Libs/linkify@v0.1.0` | https://blood-libs.github.io/linkify/
+- `xorf` (v0.1.0, Math, DSP & Stats, MIT): native 1.22x Rust/Blood, WASM 8.7 KiB, ELF -48% | `blood pkg add github:Blood-Libs/xorf@v0.1.0` | https://blood-libs.github.io/xorf/
+- `reed-solomon` (v0.1.0, Compression & Archives, MIT): native 1.04x Rust/Blood, WASM 20.9 KiB, ELF -53% | `blood pkg add github:Blood-Libs/reed-solomon@v0.1.0 --name reed_solomon` | https://blood-libs.github.io/reed-solomon/
+- `aes-kw` (v0.1.0, Cryptography & Auth, MIT): benchmark pending | `blood pkg add github:Blood-Libs/aes-kw@v0.1.0 --name aes_kw` | https://blood-libs.github.io/aes-kw/
+- `blake3` (v0.1.0, Cryptography & Auth, Apache-2.0): benchmark pending | `blood pkg add github:Blood-Libs/blake3@v0.1.0` | https://blood-libs.github.io/blake3/
+- `comfy-table` (v0.1.0, Text, Search & Unicode, MIT): benchmark pending | `blood pkg add github:Blood-Libs/comfy-table@v0.1.0 --name comfy_table` | https://blood-libs.github.io/comfy-table/
+- `fixed` (v0.1.0, Math, DSP & Stats, MIT): benchmark pending | `blood pkg add github:Blood-Libs/fixed@v0.1.0` | https://blood-libs.github.io/fixed/
+- `i-overlay` (v0.1.0, Geospatial & Geometry, MIT): benchmark pending | `blood pkg add github:Blood-Libs/i-overlay@v0.1.0 --name i_overlay` | https://blood-libs.github.io/i-overlay/
+- `lexopt` (v0.1.0, Systems, Binaries & Infra, MIT): benchmark pending | `blood pkg add github:Blood-Libs/lexopt@v0.1.0` | https://blood-libs.github.io/lexopt/
+- `paseto` (v0.1.0, Cryptography & Auth, MIT): benchmark pending | `blood pkg add github:Blood-Libs/paseto@v0.1.0` | https://blood-libs.github.io/paseto/
+
+## Funding & Maintenance
+Blood-Libs is maintained and sponsored by Nerd Ofertas (https://nerdofertas.com/sobre, https://nerdofertas.com/).

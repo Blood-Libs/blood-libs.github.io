@@ -1,0 +1,16 @@
+{
+  "name": "Blood-Libs",
+  "short_name": "Blood-Libs",
+  "description": "347 capability-free, zero-unsafe pure Blood libraries with reproducible native x86_64 and freestanding WASM32 benchmarks vs Rust 1.101.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F6F3",
+  "theme_color": "#9E1B24",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

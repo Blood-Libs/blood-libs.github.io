@@ -4,6 +4,7 @@
 
 - Catalog: https://blood-libs.github.io/
 - Benchmarks: https://blood-libs.github.io/benchmarks/
+- Full context: https://blood-libs.github.io/llms-full.txt
 - GitHub Org: https://github.com/Blood-Libs
 - Total source: 3,758 .blood files, 2,010,557 LOC, 10,808 pub fn, 19,708 pub types
 - Native LLVM tests: 12,050/12,050 passing
