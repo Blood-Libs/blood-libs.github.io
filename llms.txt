@@ -1,0 +1,360 @@
+# Blood-Libs
+
+> 347 independent, capability-free (`caps: []`), zero-unsafe pure Blood libraries with reproducible benchmarks vs Rust 1.101.
+
+- Catalog: https://blood-libs.github.io/
+- Benchmarks: https://blood-libs.github.io/benchmarks/
+- GitHub Org: https://github.com/Blood-Libs
+- Total source: 3,758 .blood files, 2,010,557 LOC, 10,808 pub fn, 19,708 pub types
+- Native LLVM tests: 12,050/12,050 passing
+- Native speed: Blood wins 315/340 (2.52x geomean)
+- WASM32 speed (302 shared pairs): Blood wins 277/302 (2.41x geomean)
+
+## Packages
+- [minijinja](https://blood-libs.github.io/minijinja/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/minijinja@v0.2.0`
+- [jsonschema](https://blood-libs.github.io/jsonschema/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/jsonschema@v0.2.0`
+- [cel](https://blood-libs.github.io/cel/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/cel@v0.2.0`
+- [xlsx](https://blood-libs.github.io/xlsx/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/xlsx@v0.2.0`
+- [mail-parser](https://blood-libs.github.io/mail-parser/) `v0.2.4` (Apache-2.0): `blood pkg add github:Blood-Libs/mail-parser@v0.2.4 --name mail_parser`
+- [web-feeds](https://blood-libs.github.io/web-feeds/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/web-feeds@v0.2.0 --name web_feeds`
+- [sqlparser](https://blood-libs.github.io/sqlparser/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/sqlparser@v0.2.0`
+- [taffy](https://blood-libs.github.io/taffy/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/taffy@v0.2.0`
+- [rrule](https://blood-libs.github.io/rrule/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/rrule@v0.2.0`
+- [acp](https://blood-libs.github.io/acp/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/acp@v0.2.0`
+- [tantivy](https://blood-libs.github.io/tantivy/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/tantivy@v0.2.0`
+- [oxc-parser](https://blood-libs.github.io/oxc-parser/) `v0.2.1` (MIT): `blood pkg add github:Blood-Libs/oxc-parser@v0.2.1 --name oxc_parser`
+- [geo-rstar](https://blood-libs.github.io/geo-rstar/) `v0.2.1` (MIT): `blood pkg add github:Blood-Libs/geo-rstar@v0.2.1 --name geo_rstar`
+- [xml-encoding](https://blood-libs.github.io/xml-encoding/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/xml-encoding@v0.2.0 --name xml_encoding`
+- [jaq](https://blood-libs.github.io/jaq/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/jaq@v0.1.0`
+- [whatwg-url](https://blood-libs.github.io/whatwg-url/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/whatwg-url@v0.2.0 --name whatwg_url`
+- [tiktoken](https://blood-libs.github.io/tiktoken/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/tiktoken@v0.1.0`
+- [graphql-parser](https://blood-libs.github.io/graphql-parser/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/graphql-parser@v0.1.0 --name graphql_parser`
+- [hcl](https://blood-libs.github.io/hcl/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/hcl@v0.1.0`
+- [qrcode](https://blood-libs.github.io/qrcode/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/qrcode@v0.2.0`
+- [wasmparser](https://blood-libs.github.io/wasmparser/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/wasmparser@v0.2.0`
+- [fst](https://blood-libs.github.io/fst/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/fst@v0.2.0`
+- [jsonpath](https://blood-libs.github.io/jsonpath/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/jsonpath@v0.1.0`
+- [uuid-ulid](https://blood-libs.github.io/uuid-ulid/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/uuid-ulid@v0.2.0 --name uuid_ulid`
+- [zstd](https://blood-libs.github.io/zstd/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/zstd@v0.2.0`
+- [fluent](https://blood-libs.github.io/fluent/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/fluent@v0.2.0`
+- [unicode-text](https://blood-libs.github.io/unicode-text/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/unicode-text@v0.2.0 --name unicode_text`
+- [kdl](https://blood-libs.github.io/kdl/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/kdl@v0.1.0`
+- [crdt](https://blood-libs.github.io/crdt/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/crdt@v0.2.0`
+- [promql](https://blood-libs.github.io/promql/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/promql@v0.1.0`
+- [ron](https://blood-libs.github.io/ron/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ron@v0.1.0`
+- [handlebars](https://blood-libs.github.io/handlebars/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/handlebars@v0.1.0`
+- [calcard](https://blood-libs.github.io/calcard/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/calcard@v0.1.0`
+- [bson](https://blood-libs.github.io/bson/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/bson@v0.1.0`
+- [jmespath](https://blood-libs.github.io/jmespath/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/jmespath@v0.2.0`
+- [base58-bech32](https://blood-libs.github.io/base58-bech32/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/base58-bech32@v0.1.0 --name base58_bech32`
+- [postcard](https://blood-libs.github.io/postcard/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/postcard@v0.1.0`
+- [avro](https://blood-libs.github.io/avro/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/avro@v0.1.0`
+- [liquid](https://blood-libs.github.io/liquid/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/liquid@v0.1.0`
+- [casbin](https://blood-libs.github.io/casbin/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/casbin@v0.2.0`
+- [prql](https://blood-libs.github.io/prql/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/prql@v0.1.0`
+- [json5](https://blood-libs.github.io/json5/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/json5@v0.1.0`
+- [textwrap](https://blood-libs.github.io/textwrap/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/textwrap@v0.1.0`
+- [spdx](https://blood-libs.github.io/spdx/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/spdx@v0.1.0`
+- [html5](https://blood-libs.github.io/html5/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/html5@v0.1.0`
+- [geohash-olc](https://blood-libs.github.io/geohash-olc/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/geohash-olc@v0.2.0 --name geohash_olc`
+- [raft](https://blood-libs.github.io/raft/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/raft@v0.1.0`
+- [rego](https://blood-libs.github.io/rego/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/rego@v0.2.0`
+- [jsonnet](https://blood-libs.github.io/jsonnet/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/jsonnet@v0.2.0`
+- [ion](https://blood-libs.github.io/ion/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ion@v0.1.0`
+- [ini](https://blood-libs.github.io/ini/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ini@v0.1.0`
+- [sexpr-edn](https://blood-libs.github.io/sexpr-edn/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/sexpr-edn@v0.1.0 --name sexpr_edn`
+- [uri-template](https://blood-libs.github.io/uri-template/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/uri-template@v0.1.0 --name uri_template`
+- [phf](https://blood-libs.github.io/phf/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/phf@v0.2.0`
+- [wkt-wkb](https://blood-libs.github.io/wkt-wkb/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/wkt-wkb@v0.1.0 --name wkt_wkb`
+- [ssh-key](https://blood-libs.github.io/ssh-key/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ssh-key@v0.1.0 --name ssh_key`
+- [cddl](https://blood-libs.github.io/cddl/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/cddl@v0.1.0`
+- [biblatex](https://blood-libs.github.io/biblatex/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/biblatex@v0.2.0`
+- [pest](https://blood-libs.github.io/pest/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/pest@v0.1.0`
+- [capnp](https://blood-libs.github.io/capnp/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/capnp@v0.2.0`
+- [purl-cpe](https://blood-libs.github.io/purl-cpe/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/purl-cpe@v0.1.0 --name purl_cpe`
+- [jiff](https://blood-libs.github.io/jiff/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/jiff@v0.2.0`
+- [wat](https://blood-libs.github.io/wat/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/wat@v0.1.0`
+- [pep440-pep508](https://blood-libs.github.io/pep440-pep508/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/pep440-pep508@v0.1.0 --name pep440_pep508`
+- [dockerfile](https://blood-libs.github.io/dockerfile/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/dockerfile@v0.1.0`
+- [orgize](https://blood-libs.github.io/orgize/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/orgize@v0.1.0`
+- [rhai](https://blood-libs.github.io/rhai/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/rhai@v0.1.0`
+- [syslog-cef](https://blood-libs.github.io/syslog-cef/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/syslog-cef@v0.1.0 --name syslog_cef`
+- [fin-ids](https://blood-libs.github.io/fin-ids/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/fin-ids@v0.1.0 --name fin_ids`
+- [bencode-torrent](https://blood-libs.github.io/bencode-torrent/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/bencode-torrent@v0.1.0 --name bencode_torrent`
+- [starlark](https://blood-libs.github.io/starlark/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/starlark@v0.1.0`
+- [http-sfv](https://blood-libs.github.io/http-sfv/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/http-sfv@v0.1.0 --name http_sfv`
+- [dns-wire](https://blood-libs.github.io/dns-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/dns-wire@v0.1.0 --name dns_wire`
+- [wit-parser](https://blood-libs.github.io/wit-parser/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/wit-parser@v0.1.0 --name wit_parser`
+- [cose](https://blood-libs.github.io/cose/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/cose@v0.1.0`
+- [noodles-bio](https://blood-libs.github.io/noodles-bio/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/noodles-bio@v0.1.0 --name noodles_bio`
+- [rnix](https://blood-libs.github.io/rnix/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/rnix@v0.1.0`
+- [openapi](https://blood-libs.github.io/openapi/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/openapi@v0.1.0`
+- [djot](https://blood-libs.github.io/djot/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/djot@v0.2.0`
+- [midly](https://blood-libs.github.io/midly/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/midly@v0.2.0`
+- [flexbuffers](https://blood-libs.github.io/flexbuffers/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/flexbuffers@v0.2.0`
+- [json-logic](https://blood-libs.github.io/json-logic/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/json-logic@v0.2.0 --name json_logic`
+- [totp-otp](https://blood-libs.github.io/totp-otp/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/totp-otp@v0.2.0 --name totp_otp`
+- [mvt-polyline](https://blood-libs.github.io/mvt-polyline/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/mvt-polyline@v0.2.0 --name mvt_polyline`
+- [ldap-scim](https://blood-libs.github.io/ldap-scim/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ldap-scim@v0.1.0 --name ldap_scim`
+- [vtt-srt](https://blood-libs.github.io/vtt-srt/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/vtt-srt@v0.2.0 --name vtt_srt`
+- [graphviz-dot](https://blood-libs.github.io/graphviz-dot/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/graphviz-dot@v0.1.0 --name graphviz_dot`
+- [stl-obj-gcode](https://blood-libs.github.io/stl-obj-gcode/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/stl-obj-gcode@v0.1.0 --name stl_obj_gcode`
+- [fix-protocol](https://blood-libs.github.io/fix-protocol/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/fix-protocol@v0.1.0 --name fix_protocol`
+- [dmarc-spf-dkim](https://blood-libs.github.io/dmarc-spf-dkim/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/dmarc-spf-dkim@v0.2.0 --name dmarc_spf_dkim`
+- [hl7-v2](https://blood-libs.github.io/hl7-v2/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/hl7-v2@v0.1.0 --name hl7_v2`
+- [edi-x12-edifact](https://blood-libs.github.io/edi-x12-edifact/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/edi-x12-edifact@v0.2.0 --name edi_x12_edifact`
+- [exif-tiff](https://blood-libs.github.io/exif-tiff/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/exif-tiff@v0.1.0 --name exif_tiff`
+- [css-syntax](https://blood-libs.github.io/css-syntax/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/css-syntax@v0.2.0 --name css_syntax`
+- [asciidoc](https://blood-libs.github.io/asciidoc/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/asciidoc@v0.1.0`
+- [mgrs-utm](https://blood-libs.github.io/mgrs-utm/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/mgrs-utm@v0.2.0 --name mgrs_utm`
+- [mqtt-stomp](https://blood-libs.github.io/mqtt-stomp/) `v0.2.1` (MIT): `blood pkg add github:Blood-Libs/mqtt-stomp@v0.2.1 --name mqtt_stomp`
+- [sip-sdp](https://blood-libs.github.io/sip-sdp/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/sip-sdp@v0.1.0 --name sip_sdp`
+- [chess-pgn-fen](https://blood-libs.github.io/chess-pgn-fen/) `v0.2.0` (MIT): `blood pkg add github:Blood-Libs/chess-pgn-fen@v0.2.0 --name chess_pgn_fen`
+- [wasmi](https://blood-libs.github.io/wasmi/) `v0.2.0` (Apache-2.0): `blood pkg add github:Blood-Libs/wasmi@v0.2.0`
+- [bincode](https://blood-libs.github.io/bincode/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/bincode@v0.1.0`
+- [hocon](https://blood-libs.github.io/hocon/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/hocon@v0.1.0`
+- [rdf-turtle](https://blood-libs.github.io/rdf-turtle/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/rdf-turtle@v0.1.0 --name rdf_turtle`
+- [sparql-parser](https://blood-libs.github.io/sparql-parser/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/sparql-parser@v0.1.0 --name sparql_parser`
+- [nmea-ais](https://blood-libs.github.io/nmea-ais/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/nmea-ais@v0.1.0 --name nmea_ais`
+- [gpx-kml](https://blood-libs.github.io/gpx-kml/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/gpx-kml@v0.1.0 --name gpx_kml`
+- [openpgp-wire](https://blood-libs.github.io/openpgp-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/openpgp-wire@v0.1.0 --name openpgp_wire`
+- [pcap-ether](https://blood-libs.github.io/pcap-ether/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/pcap-ether@v0.1.0 --name pcap_ether`
+- [typst-syntax](https://blood-libs.github.io/typst-syntax/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/typst-syntax@v0.1.0 --name typst_syntax`
+- [flatbuffers](https://blood-libs.github.io/flatbuffers/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/flatbuffers@v0.1.0`
+- [audio-tags](https://blood-libs.github.io/audio-tags/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/audio-tags@v0.1.0 --name audio_tags`
+- [h3-hex](https://blood-libs.github.io/h3-hex/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/h3-hex@v0.1.0 --name h3_hex`
+- [imap-smtp-wire](https://blood-libs.github.io/imap-smtp-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/imap-smtp-wire@v0.1.0 --name imap_smtp_wire`
+- [thrift-wire](https://blood-libs.github.io/thrift-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/thrift-wire@v0.1.0 --name thrift_wire`
+- [java-classfile](https://blood-libs.github.io/java-classfile/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/java-classfile@v0.1.0 --name java_classfile`
+- [bzip2](https://blood-libs.github.io/bzip2/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/bzip2@v0.1.0`
+- [python-ast](https://blood-libs.github.io/python-ast/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/python-ast@v0.1.0 --name python_ast`
+- [shapefile-dbf](https://blood-libs.github.io/shapefile-dbf/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/shapefile-dbf@v0.1.0 --name shapefile_dbf`
+- [dicom-wire](https://blood-libs.github.io/dicom-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/dicom-wire@v0.1.0 --name dicom_wire`
+- [ttf-opentype](https://blood-libs.github.io/ttf-opentype/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ttf-opentype@v0.1.0 --name ttf_opentype`
+- [amqp-wire](https://blood-libs.github.io/amqp-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/amqp-wire@v0.1.0 --name amqp_wire`
+- [mysql-wire](https://blood-libs.github.io/mysql-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/mysql-wire@v0.1.0 --name mysql_wire`
+- [bgp-mrt-wire](https://blood-libs.github.io/bgp-mrt-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/bgp-mrt-wire@v0.1.0 --name bgp_mrt_wire`
+- [socks-proxy-wire](https://blood-libs.github.io/socks-proxy-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/socks-proxy-wire@v0.1.0 --name socks_proxy_wire`
+- [sourcemap](https://blood-libs.github.io/sourcemap/) `v0.1.0` (BSD-3-Clause): `blood pkg add github:Blood-Libs/sourcemap@v0.1.0`
+- [mp4-isobmff](https://blood-libs.github.io/mp4-isobmff/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/mp4-isobmff@v0.1.0 --name mp4_isobmff`
+- [cedar-policy](https://blood-libs.github.io/cedar-policy/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/cedar-policy@v0.1.0 --name cedar_policy`
+- [gltf-glb](https://blood-libs.github.io/gltf-glb/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/gltf-glb@v0.1.0 --name gltf_glb`
+- [rtp-rtcp](https://blood-libs.github.io/rtp-rtcp/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/rtp-rtcp@v0.1.0 --name rtp_rtcp`
+- [kafka-wire](https://blood-libs.github.io/kafka-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/kafka-wire@v0.1.0 --name kafka_wire`
+- [warc-archive](https://blood-libs.github.io/warc-archive/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/warc-archive@v0.1.0 --name warc_archive`
+- [snmp-ber](https://blood-libs.github.io/snmp-ber/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/snmp-ber@v0.1.0 --name snmp_ber`
+- [ihex-srec](https://blood-libs.github.io/ihex-srec/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ihex-srec@v0.1.0 --name ihex_srec`
+- [stun-turn-wire](https://blood-libs.github.io/stun-turn-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/stun-turn-wire@v0.1.0 --name stun_turn_wire`
+- [can-dbc](https://blood-libs.github.io/can-dbc/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/can-dbc@v0.1.0 --name can_dbc`
+- [dhcp-wire](https://blood-libs.github.io/dhcp-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/dhcp-wire@v0.1.0 --name dhcp_wire`
+- [coap-wire](https://blood-libs.github.io/coap-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/coap-wire@v0.1.0 --name coap_wire`
+- [netflow-ipfix](https://blood-libs.github.io/netflow-ipfix/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/netflow-ipfix@v0.1.0 --name netflow_ipfix`
+- [smtlib2](https://blood-libs.github.io/smtlib2/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/smtlib2@v0.1.0`
+- [vcd-waveform](https://blood-libs.github.io/vcd-waveform/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/vcd-waveform@v0.1.0 --name vcd_waveform`
+- [wasm-encoder](https://blood-libs.github.io/wasm-encoder/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/wasm-encoder@v0.1.0 --name wasm_encoder`
+- [zvariant-dbus](https://blood-libs.github.io/zvariant-dbus/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/zvariant-dbus@v0.1.0 --name zvariant_dbus`
+- [bcp47-langtag](https://blood-libs.github.io/bcp47-langtag/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/bcp47-langtag@v0.1.0 --name bcp47_langtag`
+- [ar-cpio-archive](https://blood-libs.github.io/ar-cpio-archive/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ar-cpio-archive@v0.1.0 --name ar_cpio_archive`
+- [ply-mesh](https://blood-libs.github.io/ply-mesh/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ply-mesh@v0.1.0 --name ply_mesh`
+- [las-lidar](https://blood-libs.github.io/las-lidar/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/las-lidar@v0.1.0 --name las_lidar`
+- [ebml-mkv](https://blood-libs.github.io/ebml-mkv/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ebml-mkv@v0.1.0 --name ebml_mkv`
+- [modbus-wire](https://blood-libs.github.io/modbus-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/modbus-wire@v0.1.0 --name modbus_wire`
+- [cfb-ole2](https://blood-libs.github.io/cfb-ole2/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/cfb-ole2@v0.1.0 --name cfb_ole2`
+- [safetensors](https://blood-libs.github.io/safetensors/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/safetensors@v0.1.0`
+- [ogg-container](https://blood-libs.github.io/ogg-container/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ogg-container@v0.1.0 --name ogg_container`
+- [python-pickle](https://blood-libs.github.io/python-pickle/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/python-pickle@v0.1.0 --name python_pickle`
+- [npy-tensor](https://blood-libs.github.io/npy-tensor/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/npy-tensor@v0.1.0 --name npy_tensor`
+- [cab-archive](https://blood-libs.github.io/cab-archive/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/cab-archive@v0.1.0 --name cab_archive`
+- [ktx2-dds](https://blood-libs.github.io/ktx2-dds/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ktx2-dds@v0.1.0 --name ktx2_dds`
+- [pdb-debug](https://blood-libs.github.io/pdb-debug/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/pdb-debug@v0.1.0 --name pdb_debug`
+- [rpm-package](https://blood-libs.github.io/rpm-package/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/rpm-package@v0.1.0 --name rpm_package`
+- [dxf-cad](https://blood-libs.github.io/dxf-cad/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/dxf-cad@v0.1.0 --name dxf_cad`
+- [rtsp-wire](https://blood-libs.github.io/rtsp-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/rtsp-wire@v0.1.0 --name rtsp_wire`
+- [netlink-wire](https://blood-libs.github.io/netlink-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/netlink-wire@v0.1.0 --name netlink_wire`
+- [ico-icns](https://blood-libs.github.io/ico-icns/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ico-icns@v0.1.0 --name ico_icns`
+- [exr-hdr](https://blood-libs.github.io/exr-hdr/) `v0.1.0` (BSD-3-Clause): `blood pkg add github:Blood-Libs/exr-hdr@v0.1.0 --name exr_hdr`
+- [mpeg2ts-wire](https://blood-libs.github.io/mpeg2ts-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/mpeg2ts-wire@v0.1.0 --name mpeg2ts_wire`
+- [radius-wire](https://blood-libs.github.io/radius-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/radius-wire@v0.1.0 --name radius_wire`
+- [x11rb-wire](https://blood-libs.github.io/x11rb-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/x11rb-wire@v0.1.0 --name x11rb_wire`
+- [psd-image](https://blood-libs.github.io/psd-image/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/psd-image@v0.1.0 --name psd_image`
+- [dot-vox](https://blood-libs.github.io/dot-vox/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/dot-vox@v0.1.0 --name dot_vox`
+- [tiled-tmx](https://blood-libs.github.io/tiled-tmx/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/tiled-tmx@v0.1.0 --name tiled_tmx`
+- [gerber-pcb](https://blood-libs.github.io/gerber-pcb/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/gerber-pcb@v0.1.0 --name gerber_pcb`
+- [ipp-print](https://blood-libs.github.io/ipp-print/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ipp-print@v0.1.0 --name ipp_print`
+- [fits-astro](https://blood-libs.github.io/fits-astro/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/fits-astro@v0.1.0 --name fits_astro`
+- [ntlm-wire](https://blood-libs.github.io/ntlm-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ntlm-wire@v0.1.0 --name ntlm_wire`
+- [apple-plist](https://blood-libs.github.io/apple-plist/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/apple-plist@v0.1.0 --name apple_plist`
+- [hls-m3u8](https://blood-libs.github.io/hls-m3u8/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/hls-m3u8@v0.1.0 --name hls_m3u8`
+- [fatfs-image](https://blood-libs.github.io/fatfs-image/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/fatfs-image@v0.1.0 --name fatfs_image`
+- [ext4-image](https://blood-libs.github.io/ext4-image/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ext4-image@v0.1.0 --name ext4_image`
+- [squashfs](https://blood-libs.github.io/squashfs/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/squashfs@v0.1.0`
+- [vdf-keyvalues](https://blood-libs.github.io/vdf-keyvalues/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/vdf-keyvalues@v0.1.0 --name vdf_keyvalues`
+- [win-evtx](https://blood-libs.github.io/win-evtx/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/win-evtx@v0.1.0 --name win_evtx`
+- [fbx-3d](https://blood-libs.github.io/fbx-3d/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/fbx-3d@v0.1.0 --name fbx_3d`
+- [mcap-robotics](https://blood-libs.github.io/mcap-robotics/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/mcap-robotics@v0.1.0 --name mcap_robotics`
+- [win-lnk](https://blood-libs.github.io/win-lnk/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/win-lnk@v0.1.0 --name win_lnk`
+- [dash-mpd](https://blood-libs.github.io/dash-mpd/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/dash-mpd@v0.1.0 --name dash_mpd`
+- [lzfse-lzss](https://blood-libs.github.io/lzfse-lzss/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/lzfse-lzss@v0.1.0 --name lzfse_lzss`
+- [grib2-meteo](https://blood-libs.github.io/grib2-meteo/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/grib2-meteo@v0.1.0 --name grib2_meteo`
+- [netcdf-cdf](https://blood-libs.github.io/netcdf-cdf/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/netcdf-cdf@v0.1.0 --name netcdf_cdf`
+- [iso9660](https://blood-libs.github.io/iso9660/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/iso9660@v0.1.0`
+- [srt-wire](https://blood-libs.github.io/srt-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/srt-wire@v0.1.0 --name srt_wire`
+- [shell-words](https://blood-libs.github.io/shell-words/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/shell-words@v0.1.0 --name shell_words`
+- [spirv-wire](https://blood-libs.github.io/spirv-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/spirv-wire@v0.1.0 --name spirv_wire`
+- [wayland-wire](https://blood-libs.github.io/wayland-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/wayland-wire@v0.1.0 --name wayland_wire`
+- [glsl-ast](https://blood-libs.github.io/glsl-ast/) `v0.1.0` (BSD-3-Clause): `blood pkg add github:Blood-Libs/glsl-ast@v0.1.0 --name glsl_ast`
+- [orc-columnar](https://blood-libs.github.io/orc-columnar/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/orc-columnar@v0.1.0 --name orc_columnar`
+- [makefile-ninja](https://blood-libs.github.io/makefile-ninja/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/makefile-ninja@v0.1.0 --name makefile_ninja`
+- [rdap-wire](https://blood-libs.github.io/rdap-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/rdap-wire@v0.1.0 --name rdap_wire`
+- [vobsub-pgs](https://blood-libs.github.io/vobsub-pgs/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/vobsub-pgs@v0.1.0 --name vobsub_pgs`
+- [cql-wire](https://blood-libs.github.io/cql-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/cql-wire@v0.1.0 --name cql_wire`
+- [proxy-protocol](https://blood-libs.github.io/proxy-protocol/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/proxy-protocol@v0.1.0 --name proxy_protocol`
+- [sevenz-archive](https://blood-libs.github.io/sevenz-archive/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/sevenz-archive@v0.1.0 --name sevenz_archive`
+- [ptp-ieee1588](https://blood-libs.github.io/ptp-ieee1588/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ptp-ieee1588@v0.1.0 --name ptp_ieee1588`
+- [pmtiles](https://blood-libs.github.io/pmtiles/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/pmtiles@v0.1.0`
+- [osmpbf](https://blood-libs.github.io/osmpbf/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/osmpbf@v0.1.0`
+- [rtmp-wire](https://blood-libs.github.io/rtmp-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/rtmp-wire@v0.1.0 --name rtmp_wire`
+- [swf-flash](https://blood-libs.github.io/swf-flash/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/swf-flash@v0.1.0 --name swf_flash`
+- [gpt-mbr](https://blood-libs.github.io/gpt-mbr/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/gpt-mbr@v0.1.0 --name gpt_mbr`
+- [ntp-wire](https://blood-libs.github.io/ntp-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ntp-wire@v0.1.0 --name ntp_wire`
+- [aseprite](https://blood-libs.github.io/aseprite/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/aseprite@v0.1.0`
+- [matlab-mat](https://blood-libs.github.io/matlab-mat/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/matlab-mat@v0.1.0 --name matlab_mat`
+- [soundfont-sf2](https://blood-libs.github.io/soundfont-sf2/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/soundfont-sf2@v0.1.0 --name soundfont_sf2`
+- [beancount](https://blood-libs.github.io/beancount/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/beancount@v0.1.0`
+- [android-dex](https://blood-libs.github.io/android-dex/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/android-dex@v0.1.0 --name android_dex`
+- [xdr-rpc](https://blood-libs.github.io/xdr-rpc/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/xdr-rpc@v0.1.0 --name xdr_rpc`
+- [kerberos-wire](https://blood-libs.github.io/kerberos-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/kerberos-wire@v0.1.0 --name kerberos_wire`
+- [editorconfig](https://blood-libs.github.io/editorconfig/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/editorconfig@v0.1.0`
+- [erlang-etf](https://blood-libs.github.io/erlang-etf/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/erlang-etf@v0.1.0 --name erlang_etf`
+- [mobi-ebook](https://blood-libs.github.io/mobi-ebook/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/mobi-ebook@v0.1.0 --name mobi_ebook`
+- [ntfs-image](https://blood-libs.github.io/ntfs-image/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ntfs-image@v0.1.0 --name ntfs_image`
+- [rtf-doc](https://blood-libs.github.io/rtf-doc/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/rtf-doc@v0.1.0 --name rtf_doc`
+- [ssh-config](https://blood-libs.github.io/ssh-config/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ssh-config@v0.1.0 --name ssh_config`
+- [lha-archive](https://blood-libs.github.io/lha-archive/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/lha-archive@v0.1.0 --name lha_archive`
+- [mp3-audio](https://blood-libs.github.io/mp3-audio/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/mp3-audio@v0.1.0 --name mp3_audio`
+- [3mf-cad](https://blood-libs.github.io/3mf-cad/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/3mf-cad@v0.1.0 --name threemf_cad`
+- [bvh-mocap](https://blood-libs.github.io/bvh-mocap/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/bvh-mocap@v0.1.0 --name bvh_mocap`
+- [diameter-wire](https://blood-libs.github.io/diameter-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/diameter-wire@v0.1.0 --name diameter_wire`
+- [vpk-wad](https://blood-libs.github.io/vpk-wad/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/vpk-wad@v0.1.0 --name vpk_wad`
+- [java-properties](https://blood-libs.github.io/java-properties/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/java-properties@v0.1.0 --name java_properties`
+- [gettext-po-mo](https://blood-libs.github.io/gettext-po-mo/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/gettext-po-mo@v0.1.0 --name gettext_po_mo`
+- [cyclonedx-sbom](https://blood-libs.github.io/cyclonedx-sbom/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/cyclonedx-sbom@v0.1.0 --name cyclonedx_sbom`
+- [sarif-report](https://blood-libs.github.io/sarif-report/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/sarif-report@v0.1.0 --name sarif_report`
+- [msi-installer](https://blood-libs.github.io/msi-installer/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/msi-installer@v0.1.0 --name msi_installer`
+- [docx-ooxml](https://blood-libs.github.io/docx-ooxml/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/docx-ooxml@v0.1.0 --name docx_ooxml`
+- [git-conventional](https://blood-libs.github.io/git-conventional/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/git-conventional@v0.1.0 --name git_conventional`
+- [har-archive](https://blood-libs.github.io/har-archive/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/har-archive@v0.1.0 --name har_archive`
+- [fstab-table](https://blood-libs.github.io/fstab-table/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/fstab-table@v0.1.0 --name fstab_table`
+- [codeowners](https://blood-libs.github.io/codeowners/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/codeowners@v0.1.0`
+- [ods-spreadsheet](https://blood-libs.github.io/ods-spreadsheet/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ods-spreadsheet@v0.1.0 --name ods_spreadsheet`
+- [opml-outline](https://blood-libs.github.io/opml-outline/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/opml-outline@v0.1.0 --name opml_outline`
+- [nifti-neuro](https://blood-libs.github.io/nifti-neuro/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/nifti-neuro@v0.1.0 --name nifti_neuro`
+- [bacnet-wire](https://blood-libs.github.io/bacnet-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/bacnet-wire@v0.1.0 --name bacnet_wire`
+- [android-abxml](https://blood-libs.github.io/android-abxml/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/android-abxml@v0.1.0 --name android_abxml`
+- [sgf-go](https://blood-libs.github.io/sgf-go/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/sgf-go@v0.1.0 --name sgf_go`
+- [fastcgi-wire](https://blood-libs.github.io/fastcgi-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/fastcgi-wire@v0.1.0 --name fastcgi_wire`
+- [nginx-config](https://blood-libs.github.io/nginx-config/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/nginx-config@v0.1.0 --name nginx_config`
+- [magic-infer](https://blood-libs.github.io/magic-infer/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/magic-infer@v0.1.0 --name magic_infer`
+- [resolv-conf](https://blood-libs.github.io/resolv-conf/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/resolv-conf@v0.1.0 --name resolv_conf`
+- [cobs-framing](https://blood-libs.github.io/cobs-framing/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/cobs-framing@v0.1.0 --name cobs_framing`
+- [public-suffix](https://blood-libs.github.io/public-suffix/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/public-suffix@v0.1.0 --name public_suffix`
+- [oci-spec](https://blood-libs.github.io/oci-spec/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/oci-spec@v0.1.0 --name oci_spec`
+- [git-mailmap](https://blood-libs.github.io/git-mailmap/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/git-mailmap@v0.1.0 --name git_mailmap`
+- [proguard-map](https://blood-libs.github.io/proguard-map/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/proguard-map@v0.1.0 --name proguard_map`
+- [grok-patterns](https://blood-libs.github.io/grok-patterns/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/grok-patterns@v0.1.0 --name grok_patterns`
+- [devicetree-fdt](https://blood-libs.github.io/devicetree-fdt/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/devicetree-fdt@v0.1.0 --name devicetree_fdt`
+- [smbios-dmi](https://blood-libs.github.io/smbios-dmi/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/smbios-dmi@v0.1.0 --name smbios_dmi`
+- [netrc-auth](https://blood-libs.github.io/netrc-auth/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/netrc-auth@v0.1.0 --name netrc_auth`
+- [mavlink-wire](https://blood-libs.github.io/mavlink-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/mavlink-wire@v0.1.0 --name mavlink_wire`
+- [logfmt-kv](https://blood-libs.github.io/logfmt-kv/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/logfmt-kv@v0.1.0 --name logfmt_kv`
+- [deb822-dpkg](https://blood-libs.github.io/deb822-dpkg/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/deb822-dpkg@v0.1.0 --name deb822_dpkg`
+- [ublox-ubx](https://blood-libs.github.io/ublox-ubx/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ublox-ubx@v0.1.0 --name ublox_ubx`
+- [edid-display](https://blood-libs.github.io/edid-display/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/edid-display@v0.1.0 --name edid_display`
+- [someip-wire](https://blood-libs.github.io/someip-wire/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/someip-wire@v0.1.0 --name someip_wire`
+- [fb2-ebook](https://blood-libs.github.io/fb2-ebook/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/fb2-ebook@v0.1.0 --name fb2_ebook`
+- [alpm-pkg](https://blood-libs.github.io/alpm-pkg/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/alpm-pkg@v0.1.0 --name alpm_pkg`
+- [mt940-swift](https://blood-libs.github.io/mt940-swift/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/mt940-swift@v0.1.0 --name mt940_swift`
+- [musicxml](https://blood-libs.github.io/musicxml/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/musicxml@v0.1.0`
+- [ipnet-cidr](https://blood-libs.github.io/ipnet-cidr/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ipnet-cidr@v0.1.0 --name ipnet_cidr`
+- [humantime](https://blood-libs.github.io/humantime/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/humantime@v0.1.0`
+- [borsh-codec](https://blood-libs.github.io/borsh-codec/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/borsh-codec@v0.1.0 --name borsh_codec`
+- [http-range](https://blood-libs.github.io/http-range/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/http-range@v0.1.0 --name http_range`
+- [bytesize](https://blood-libs.github.io/bytesize/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/bytesize@v0.1.0`
+- [scale-codec](https://blood-libs.github.io/scale-codec/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/scale-codec@v0.1.0 --name scale_codec`
+- [eth-rlp](https://blood-libs.github.io/eth-rlp/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/eth-rlp@v0.1.0 --name eth_rlp`
+- [bip39-mnemonic](https://blood-libs.github.io/bip39-mnemonic/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/bip39-mnemonic@v0.1.0 --name bip39_mnemonic`
+- [woothee-ua](https://blood-libs.github.io/woothee-ua/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/woothee-ua@v0.1.0 --name woothee_ua`
+- [http-cache-policy](https://blood-libs.github.io/http-cache-policy/) `v0.1.0` (BSD-2-Clause): `blood pkg add github:Blood-Libs/http-cache-policy@v0.1.0 --name http_cache_policy`
+- [heck-case](https://blood-libs.github.io/heck-case/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/heck-case@v0.1.0 --name heck_case`
+- [email-address](https://blood-libs.github.io/email-address/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/email-address@v0.1.0 --name email_address`
+- [data-url](https://blood-libs.github.io/data-url/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/data-url@v0.1.0 --name data_url`
+- [deunicode](https://blood-libs.github.io/deunicode/) `v0.1.0` (BSD-3-Clause): `blood pkg add github:Blood-Libs/deunicode@v0.1.0`
+- [snowball-stemmer](https://blood-libs.github.io/snowball-stemmer/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/snowball-stemmer@v0.1.0 --name snowball_stemmer`
+- [cvss-score](https://blood-libs.github.io/cvss-score/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/cvss-score@v0.1.0 --name cvss_score`
+- [whatlang](https://blood-libs.github.io/whatlang/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/whatlang@v0.1.0`
+- [ssri-integrity](https://blood-libs.github.io/ssri-integrity/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ssri-integrity@v0.1.0 --name ssri_integrity`
+- [eui48-mac](https://blood-libs.github.io/eui48-mac/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/eui48-mac@v0.1.0 --name eui48_mac`
+- [osc-wire](https://blood-libs.github.io/osc-wire/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/osc-wire@v0.1.0 --name osc_wire`
+- [sqids](https://blood-libs.github.io/sqids/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/sqids@v0.1.0`
+- [eth-ssz](https://blood-libs.github.io/eth-ssz/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/eth-ssz@v0.1.0 --name eth_ssz`
+- [garmin-fit](https://blood-libs.github.io/garmin-fit/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/garmin-fit@v0.1.0 --name garmin_fit`
+- [zxcvbn](https://blood-libs.github.io/zxcvbn/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/zxcvbn@v0.1.0`
+- [eth-abi](https://blood-libs.github.io/eth-abi/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/eth-abi@v0.1.0 --name eth_abi`
+- [content-disposition](https://blood-libs.github.io/content-disposition/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/content-disposition@v0.1.0 --name content_disposition`
+- [bip32-hd](https://blood-libs.github.io/bip32-hd/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/bip32-hd@v0.1.0 --name bip32_hd`
+- [git-url-parse](https://blood-libs.github.io/git-url-parse/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/git-url-parse@v0.1.0 --name git_url_parse`
+- [cookie](https://blood-libs.github.io/cookie/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/cookie@v0.1.0`
+- [mediatype](https://blood-libs.github.io/mediatype/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/mediatype@v0.1.0`
+- [pem-rfc7468](https://blood-libs.github.io/pem-rfc7468/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/pem-rfc7468@v0.1.0 --name pem_rfc7468`
+- [asn1-der](https://blood-libs.github.io/asn1-der/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/asn1-der@v0.1.0 --name asn1_der`
+- [strsim](https://blood-libs.github.io/strsim/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/strsim@v0.1.0`
+- [glob-match](https://blood-libs.github.io/glob-match/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/glob-match@v0.1.0 --name glob_match`
+- [unicode-bidi](https://blood-libs.github.io/unicode-bidi/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/unicode-bidi@v0.1.0 --name unicode_bidi`
+- [aho-corasick](https://blood-libs.github.io/aho-corasick/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/aho-corasick@v0.1.0 --name aho_corasick`
+- [x509-parser](https://blood-libs.github.io/x509-parser/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/x509-parser@v0.1.0 --name x509_parser`
+- [cid-multihash](https://blood-libs.github.io/cid-multihash/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/cid-multihash@v0.1.0 --name cid_multihash`
+- [crc-catalog](https://blood-libs.github.io/crc-catalog/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/crc-catalog@v0.1.0 --name crc_catalog`
+- [data-encoding](https://blood-libs.github.io/data-encoding/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/data-encoding@v0.1.0 --name data_encoding`
+- [weezl-lzw](https://blood-libs.github.io/weezl-lzw/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/weezl-lzw@v0.1.0 --name weezl_lzw`
+- [scrypt](https://blood-libs.github.io/scrypt/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/scrypt@v0.1.0`
+- [bcrypt](https://blood-libs.github.io/bcrypt/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/bcrypt@v0.1.0`
+- [shellexpand](https://blood-libs.github.io/shellexpand/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/shellexpand@v0.1.0`
+- [mime-guess](https://blood-libs.github.io/mime-guess/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/mime-guess@v0.1.0 --name mime_guess`
+- [urlpattern](https://blood-libs.github.io/urlpattern/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/urlpattern@v0.1.0`
+- [ryu](https://blood-libs.github.io/ryu/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/ryu@v0.1.0`
+- [fast-float](https://blood-libs.github.io/fast-float/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/fast-float@v0.1.0 --name fast_float`
+- [num-bigint](https://blood-libs.github.io/num-bigint/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/num-bigint@v0.1.0 --name num_bigint`
+- [form-urlencoded](https://blood-libs.github.io/form-urlencoded/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/form-urlencoded@v0.1.0 --name form_urlencoded`
+- [xxhash](https://blood-libs.github.io/xxhash/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/xxhash@v0.1.0`
+- [html-escape](https://blood-libs.github.io/html-escape/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/html-escape@v0.1.0 --name html_escape`
+- [node-semver](https://blood-libs.github.io/node-semver/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/node-semver@v0.1.0 --name node_semver`
+- [serde-qs](https://blood-libs.github.io/serde-qs/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/serde-qs@v0.1.0 --name serde_qs`
+- [pkcs8-spki](https://blood-libs.github.io/pkcs8-spki/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/pkcs8-spki@v0.1.0 --name pkcs8_spki`
+- [mustache](https://blood-libs.github.io/mustache/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/mustache@v0.1.0`
+- [miniz-oxide](https://blood-libs.github.io/miniz-oxide/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/miniz-oxide@v0.1.0 --name miniz_oxide`
+- [dotenvy](https://blood-libs.github.io/dotenvy/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/dotenvy@v0.1.0`
+- [aws-sigv4](https://blood-libs.github.io/aws-sigv4/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/aws-sigv4@v0.1.0 --name aws_sigv4`
+- [json-patch](https://blood-libs.github.io/json-patch/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/json-patch@v0.1.0 --name json_patch`
+- [chacha20poly1305](https://blood-libs.github.io/chacha20poly1305/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/chacha20poly1305@v0.1.0`
+- [typed-path](https://blood-libs.github.io/typed-path/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/typed-path@v0.1.0 --name typed_path`
+- [kurbo](https://blood-libs.github.io/kurbo/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/kurbo@v0.1.0`
+- [statrs](https://blood-libs.github.io/statrs/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/statrs@v0.1.0`
+- [rustfft](https://blood-libs.github.io/rustfft/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/rustfft@v0.1.0`
+- [multiaddr](https://blood-libs.github.io/multiaddr/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/multiaddr@v0.1.0`
+- [memchr](https://blood-libs.github.io/memchr/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/memchr@v0.1.0`
+- [sha3](https://blood-libs.github.io/sha3/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/sha3@v0.1.0`
+- [blake2](https://blood-libs.github.io/blake2/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/blake2@v0.1.0`
+- [aes-gcm-siv](https://blood-libs.github.io/aes-gcm-siv/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/aes-gcm-siv@v0.1.0 --name aes_gcm_siv`
+- [spade](https://blood-libs.github.io/spade/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/spade@v0.1.0`
+- [ammonia](https://blood-libs.github.io/ammonia/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/ammonia@v0.1.0`
+- [phonenumber](https://blood-libs.github.io/phonenumber/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/phonenumber@v0.1.0`
+- [linkify](https://blood-libs.github.io/linkify/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/linkify@v0.1.0`
+- [xorf](https://blood-libs.github.io/xorf/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/xorf@v0.1.0`
+- [reed-solomon](https://blood-libs.github.io/reed-solomon/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/reed-solomon@v0.1.0 --name reed_solomon`
+- [aes-kw](https://blood-libs.github.io/aes-kw/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/aes-kw@v0.1.0 --name aes_kw`
+- [blake3](https://blood-libs.github.io/blake3/) `v0.1.0` (Apache-2.0): `blood pkg add github:Blood-Libs/blake3@v0.1.0`
+- [comfy-table](https://blood-libs.github.io/comfy-table/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/comfy-table@v0.1.0 --name comfy_table`
+- [fixed](https://blood-libs.github.io/fixed/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/fixed@v0.1.0`
+- [i-overlay](https://blood-libs.github.io/i-overlay/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/i-overlay@v0.1.0 --name i_overlay`
+- [lexopt](https://blood-libs.github.io/lexopt/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/lexopt@v0.1.0`
+- [paseto](https://blood-libs.github.io/paseto/) `v0.1.0` (MIT): `blood pkg add github:Blood-Libs/paseto@v0.1.0`
